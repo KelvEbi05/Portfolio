@@ -1,7 +1,7 @@
 <!--Section 1: Introduce your self-->
 ## ABOUT ME
 
-Hello! I'm Ebimoghan Kelvin 🤓, a data analyst and  data educator with a passion for turning data into actionable insights.
+Hello! I'm Ebimoghan Kelvin 🤓, a data analyst, data educator and expert with a passion for turning data into actionable insights.
 
 <!--Mention your top/relevant skills here - core and soft skills-->
 ## WHAT I DO
