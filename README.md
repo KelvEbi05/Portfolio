@@ -1,6 +1,8 @@
 <!--Section 1: Introduce your self-->
 ## ABOUT ME
 
+Visit the live portfolio: [kelvinebimoghan.netlify.app](https://kelvinebimoghan.netlify.app/)
+
 Hello! I'm Ebimoghan Kelvin 🤓, a data analyst, data educator and expert with a passion for turning data into actionable insights.
 
 <!--Mention your top/relevant skills here - core and soft skills-->
