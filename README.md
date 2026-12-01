@@ -28,9 +28,11 @@ I offer comprehensive training programs in data analysis, visualization, and dat
 
 ### Bank Analysis in Power BI
 
+![Bank Analysis overview dashboard](projects/bank-analysis/images/overview.png)
+
 I built a five-page banking dashboard to examine transaction completion, account balances, customers, loan status and branch performance. The project combines Power Query preparation, a related-table model, DAX measures and a green banking interface.
 
-[Explore the banking case study, project files and DAX](projects/bank-analysis/README.md)
+[Explore the banking case study, screenshots, project files and DAX](projects/bank-analysis/README.md)
 
 ### World Cup Analysis in Power BI
 

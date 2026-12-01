@@ -31,4 +31,4 @@ The banking dashboard adapts the supplied Coinest reference with forest green, m
 
 ## Publication boundary
 
-Only project definitions, measures, theme and icon assets are included. No customer contact details, raw transactions, local caches, credentials or PBIX backup are published. The working project in the original workspace is unchanged.
+Project definitions, measures, theme, icon assets and five static report screenshots are included. The screenshots were exported from the saved report in Power BI Desktop and cropped to the report canvas. They include the transaction rows visible in the report tables. Source CSV files, customer contact details, local caches, credentials and PBIX backups are excluded. The working project in the original workspace is unchanged.

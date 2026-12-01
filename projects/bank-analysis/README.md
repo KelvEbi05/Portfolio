@@ -12,7 +12,31 @@ This five-page banking report connects transaction activity with account and loa
 | Loans | Which branches hold the largest recorded amounts on defaulted loans? | Loan status mix, defaulted amount ranking and a branch matrix |
 | Branches | How do branches compare on activity, balances and loan status? | Completed amount and balance rankings, completion and defaulted shares, and a scorecard |
 
-## Build process
+## Report screenshots
+
+The five saved report pages are shown below. These are static captures exported from Power BI Desktop; use the project files to explore the report interactively.
+
+### Overview
+
+![Bank Analysis overview: balances, completion and cash movement](images/overview.png)
+
+### Transactions
+
+![Transaction analysis: completion, failures, pending activity and detail](images/transactions.png)
+
+### Accounts & customers
+
+![Account and customer analysis: balances, account holders and negative balances](images/accounts-customers.png)
+
+### Loans
+
+![Loan analysis: status mix, defaulted amounts and branch comparisons](images/loans.png)
+
+### Branches
+
+![Branch analysis: completed amounts, balances and branch scorecard](images/branches.png)
+
+## How I built the report
 
 1. **Profile the source.** Check the grain and keys across accounts, branches, customers, loans and transactions. Confirm that transaction account keys resolve and the recorded customer matches the account owner. Exclude customer names, addresses, phone numbers and emails from the report model.
 2. **Model the relationships.** Branches and customers filter accounts and loans. Accounts filter transactions. A dedicated calendar filters transactions by transaction date. The original project already used integer keys consistently, so the report keeps them. Monetary amounts use fixed decimal types.
@@ -34,7 +58,7 @@ Amounts use the source units because the CSVs have no currency field. Account ba
 
 Page headers and primary KPI cards use [Lucide outline icons](https://lucide.dev/icons), recolored for the banking theme and embedded as local SVG assets. The project includes the Lucide license notice.
 
-Open the Power BI Project in Power BI Desktop. Connect the model to the five corresponding CSVs, then refresh. Use the Coinest theme for the palette and typography. The project combines PBIR report definitions and a TMDL semantic model. The source CSVs, local model cache and transaction-level records are excluded from this portfolio write-up.
+Open the Power BI Project in Power BI Desktop. Connect the model to the five corresponding CSVs, then refresh. Use the Coinest theme for the palette and typography. The project combines PBIR report definitions and a TMDL semantic model. Source CSVs and the local model cache are excluded. Screenshots include the transaction rows visible on the report pages.
 
 
 ## Project files
