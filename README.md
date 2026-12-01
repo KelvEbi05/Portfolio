@@ -25,6 +25,22 @@ I offer comprehensive training programs in data analysis, visualization, and dat
 ## MY PORTFOLIO 
 
 *A glimpse of some of the projects I've been working on.*
+
+### Bank Analysis in Power BI
+
+I built a five-page banking dashboard to examine transaction completion, account balances, customers, loan status and branch performance. The project combines Power Query preparation, a related-table model, DAX measures and a green banking interface.
+
+[Explore the banking case study, project files and DAX](projects/bank-analysis/README.md)
+
+### World Cup Analysis in Power BI
+
+![World Cup Analysis tournament overview](projects/world-cup-analysis/images/tournament-overview.png)
+
+I built a three-page football report with tournament, team and player analysis. Country and player slicers drive statistics alongside dynamic flags and portraits. The supplied 2026 dataset is a demonstration dataset whose results have not been independently verified.
+
+[Explore the World Cup case study, screenshots, project files and DAX](projects/world-cup-analysis/README.md)
+
+
 **Hospital ER Dashboard Report.**
 ![image](Screenshot 2025-08-29 114645.png)
 

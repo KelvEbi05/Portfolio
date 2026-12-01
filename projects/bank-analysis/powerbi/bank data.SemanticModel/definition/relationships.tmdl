@@ -1,0 +1,28 @@
+relationship AutoDetected_82ba5069-730e-4348-a41e-202a268c9b33
+	fromColumn: transactions.account_id
+	toColumn: Accounts.account_id
+
+relationship AutoDetected_aded6cb1-6a3a-4142-b28d-7b5d2b81dce1
+	fromColumn: Accounts.customer_id
+	toColumn: customers.customer_id
+
+relationship AutoDetected_98abfa28-96de-4e36-8f31-23017ef2e056
+	fromColumn: loans.customer_id
+	toColumn: customers.customer_id
+
+relationship AutoDetected_a9d12a1d-9690-4afd-b1b5-cdbdd40c20a6
+	isActive: false
+	fromColumn: transactions.customer_id
+	toColumn: customers.customer_id
+
+relationship AutoDetected_e2202d0a-3a9f-47a8-807e-99f381f5ec7e
+	fromColumn: Accounts.branch_id
+	toColumn: branches.branch_id
+
+relationship AutoDetected_804e5c1f-7a6a-43ac-9d88-91f95fb5d4ad
+	fromColumn: loans.branch_id
+	toColumn: branches.branch_id
+
+relationship 60f62568-f3e9-4af2-bd0a-ce7c78f307f7
+	fromColumn: transactions.transaction_date
+	toColumn: Calendar.Date

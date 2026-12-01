@@ -1,0 +1,112 @@
+table 'squads and players'
+	lineageTag: b025c25f-bc49-4c60-90c8-99ccae7686d3
+
+	column player_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 7e00e197-0710-4bfe-8cd7-5bd52be1b5da
+		summarizeBy: sum
+		sourceColumn: player_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column team_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 9448056e-e403-48b3-94d1-ffd36116012e
+		summarizeBy: none
+		sourceColumn: team_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column player_name
+		dataType: string
+		lineageTag: 09f66f6b-0d45-4acf-a9d6-768051618528
+		summarizeBy: none
+		sourceColumn: player_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column position
+		dataType: string
+		lineageTag: 523e7f17-b6d4-4f48-9490-681fb53663d0
+		summarizeBy: none
+		sourceColumn: position
+
+		annotation SummarizationSetBy = Automatic
+
+	column club_team
+		dataType: string
+		lineageTag: 1d6caf8f-1ab3-4194-b533-2497f16dea20
+		summarizeBy: none
+		sourceColumn: club_team
+
+		annotation SummarizationSetBy = Automatic
+
+	column market_value_eur
+		dataType: int64
+		formatString: 0
+		lineageTag: bae36f2d-aed1-41ec-a8d0-e2725789a739
+		summarizeBy: sum
+		sourceColumn: market_value_eur
+
+		annotation SummarizationSetBy = Automatic
+
+	column caps
+		dataType: int64
+		formatString: 0
+		lineageTag: 19549b27-1ce4-417d-8da4-ef32ac3cc648
+		summarizeBy: sum
+		sourceColumn: caps
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_of_birth
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c266cb7f-6776-4f12-a62f-bae316472f18
+		summarizeBy: none
+		sourceColumn: date_of_birth
+
+		variation Variation
+			isDefault
+			relationship: 1448d338-c4bd-4adc-9862-b66e55eed1a7
+			defaultHierarchy: LocalDateTable_7bf66bf5-742d-46f3-b5d1-a8ff7fd559a2.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column height_cm
+		dataType: int64
+		formatString: 0
+		lineageTag: 9a54605b-25bb-4eee-b21b-b27c5885bff2
+		summarizeBy: sum
+		sourceColumn: height_cm
+
+		annotation SummarizationSetBy = Automatic
+
+	column goals
+		dataType: int64
+		formatString: 0
+		lineageTag: 79523f26-4249-4387-b145-a038dc40146a
+		summarizeBy: sum
+		sourceColumn: goals
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'squads and players' = m
+		mode: import
+		source =
+				let
+				  Source = Folder.Files("C:\PowerBIData\world-cup"),
+				    #"C:\PowerBIData\world-cup\_squads_and_players csv" = Source{[#"Folder Path"="C:\PowerBIData\world-cup\",Name="squads_and_players.csv"]}[Content],
+				    #"Imported CSV" = Csv.Document(#"C:\PowerBIData\world-cup\_squads_and_players csv",[Delimiter=",", Columns=10, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Imported CSV", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"player_id", Int64.Type}, {"team_id", Int64.Type}, {"player_name", type text}, {"position", type text}, {"club_team", type text}, {"market_value_eur", Int64.Type}, {"caps", Int64.Type}, {"date_of_birth", type date}, {"height_cm", Int64.Type}, {"goals", Int64.Type}})
+				in
+				  #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table

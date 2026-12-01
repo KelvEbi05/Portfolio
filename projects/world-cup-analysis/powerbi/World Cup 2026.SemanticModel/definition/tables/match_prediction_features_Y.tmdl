@@ -1,0 +1,81 @@
+table match_prediction_features_Y
+	lineageTag: 1239ac3e-aeb6-4e9d-8d8c-5d7676f8fd48
+
+	column match_id
+		dataType: int64
+		formatString: 0
+		lineageTag: deac18ca-3afb-4bf5-ba65-372a2a7fb370
+		summarizeBy: none
+		sourceColumn: match_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column home_score
+		dataType: int64
+		formatString: 0
+		lineageTag: d63027d9-1016-4b8e-94f4-3f2860a9dea1
+		summarizeBy: sum
+		sourceColumn: home_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column away_score
+		dataType: int64
+		formatString: 0
+		lineageTag: cf1c0a0a-2569-4898-8064-1636e9ee0d21
+		summarizeBy: sum
+		sourceColumn: away_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column result_type
+		dataType: string
+		lineageTag: d47f2395-8958-4602-95f7-5f03fc47bf7e
+		summarizeBy: none
+		sourceColumn: result_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column home_xg
+		dataType: double
+		lineageTag: f3980f8a-9a49-4e80-ae4b-7913be425332
+		summarizeBy: sum
+		sourceColumn: home_xg
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column away_xg
+		dataType: double
+		lineageTag: 81397409-1b54-439e-929b-d872764d03e3
+		summarizeBy: sum
+		sourceColumn: away_xg
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column match_result
+		dataType: string
+		lineageTag: 5b6f7277-96f7-4231-9067-31e973fcb48f
+		summarizeBy: none
+		sourceColumn: match_result
+
+		annotation SummarizationSetBy = Automatic
+
+	partition match_prediction_features_Y = m
+		mode: import
+		source =
+				let
+				  Source = Folder.Files("C:\PowerBIData\world-cup"),
+				    #"C:\PowerBIData\world-cup\_match_prediction_targets_y csv" = Source{[#"Folder Path"="C:\PowerBIData\world-cup\",Name="match_prediction_targets_y.csv"]}[Content],
+				    #"Imported CSV" = Csv.Document(#"C:\PowerBIData\world-cup\_match_prediction_targets_y csv",[Delimiter=",", Columns=7, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Imported CSV", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"match_id", Int64.Type}, {"home_score", Int64.Type}, {"away_score", Int64.Type}, {"result_type", type text}, {"home_xg", type number}, {"away_xg", type number}, {"match_result", type text}})
+				in
+				  #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table

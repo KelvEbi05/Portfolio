@@ -1,0 +1,51 @@
+table customers
+	lineageTag: cce3d395-1fdc-4196-95a8-f9116faa9237
+
+	measure 'Customers in Registry' = COUNTROWS ( Customers )
+		formatString: #,0
+		displayFolder: Accounts and customers
+		lineageTag: 4b502976-a986-4e51-bfaa-ecb1d7b70c32
+
+	column customer_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 31a1262b-6bb4-4334-bc43-3e364017d600
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column age
+		dataType: int64
+		formatString: 0
+		lineageTag: ca0c5b75-0c10-4a82-bf66-5e7394a2dd14
+		summarizeBy: sum
+		sourceColumn: age
+
+		annotation SummarizationSetBy = Automatic
+
+	column gender
+		dataType: string
+		lineageTag: 0cef6462-1c44-4285-b7e3-b29dd021aec2
+		summarizeBy: none
+		sourceColumn: gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Age Band' = VAR Age = Customers[age] RETURN SWITCH ( TRUE (), ISBLANK ( Age ), "Unknown", Age < 25, "1 · Under 25", Age < 35, "2 · 25–34", Age < 45, "3 · 35–44", Age < 55, "4 · 45–54", "5 · 55+" )
+		dataType: string
+		lineageTag: 311c19e8-dc4a-4331-9867-4ba4f610d8b3
+		summarizeBy: none
+
+	partition customers = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\PowerBIData\bank\customers.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Selected = Table.SelectColumns(Headers, {"customer_id", "age", "gender"}),
+				    Typed = Table.TransformColumnTypes(Selected, {{"customer_id", Int64.Type}, {"age", Int64.Type}, {"gender", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

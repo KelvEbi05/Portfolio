@@ -1,0 +1,177 @@
+relationship 142eeb31-a732-4a01-bcea-134e36099fe3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: matches.date
+	toColumn: LocalDateTable_ba074c80-e108-4533-b59d-f842985514c8.Date
+
+relationship d072b22f-7dcd-4b7d-b42d-147fe57b47de
+	joinOnDateBehavior: datePartOnly
+	fromColumn: match_details.date
+	toColumn: LocalDateTable_59799653-cb37-4cb6-b41a-d0f11f6cbd5f.Date
+
+relationship 3e2e51d5-33ee-4a38-9f83-e48db850a0d9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'match_prediction features'.date
+	toColumn: LocalDateTable_cfee8ad3-f66c-4190-8d2e-5b96005092b7.Date
+
+relationship 9da28d8e-9934-4a22-8ae8-5fcc315a7b38
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'match_prediction featurex_x'.date
+	toColumn: LocalDateTable_b57eab75-05ec-4bdd-bf6c-5b873fd36157.Date
+
+relationship fe42dac0-455c-4ea0-ab38-6d28229b6205
+	joinOnDateBehavior: datePartOnly
+	fromColumn: match_team_stats.last_updated
+	toColumn: LocalDateTable_6399a3e3-5c94-4efe-b793-fb28b0910f12.Date
+
+relationship 1725e8cc-7a54-474b-b088-8f4aa4c58b58
+	joinOnDateBehavior: datePartOnly
+	fromColumn: player_stats.last_verified
+	toColumn: LocalDateTable_9b4780f7-747b-4fe4-8db2-9edc032310ae.Date
+
+relationship 1448d338-c4bd-4adc-9862-b66e55eed1a7
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'squads and players'.date_of_birth
+	toColumn: LocalDateTable_7bf66bf5-742d-46f3-b5d1-a8ff7fd559a2.Date
+
+relationship AutoDetected_e8b09ec3-ef75-4147-989b-221bfb37fe8a
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: match_details.match_id
+	toColumn: matches.match_id
+
+relationship AutoDetected_e0ba15b5-be4b-4905-a585-e59e462cffcf
+	fromColumn: match_events.match_id
+	toColumn: matches.match_id
+
+relationship AutoDetected_812b3235-818e-4d7c-a35e-faeaed1160a4
+	fromColumn: match_lineups.match_id
+	toColumn: matches.match_id
+
+relationship AutoDetected_da03cd8a-399f-4985-8641-2a828a64314e
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'match_prediction features'.match_id
+	toColumn: matches.match_id
+
+relationship AutoDetected_d722569d-86f4-46d0-9ae1-ae5622cef192
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'match_prediction featurex_x'.match_id
+	toColumn: matches.match_id
+
+relationship AutoDetected_34facb88-1588-4d36-b0fc-0251274343b2
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: match_prediction_features_Y.match_id
+	toColumn: matches.match_id
+
+relationship AutoDetected_6603af70-384f-4b53-abfc-64c02276d049
+	fromColumn: match_team_stats.match_id
+	toColumn: matches.match_id
+
+relationship AutoDetected_c6e99258-0a89-4f63-a9c6-9dfd3e95d7ab
+	fromColumn: matches.stage_id
+	toColumn: tournament_stages.stage_id
+
+relationship AutoDetected_71c76942-2489-4368-a81e-8b9fa475e75e
+	isActive: false
+	fromColumn: 'match_prediction features'.stage_id
+	toColumn: tournament_stages.stage_id
+
+relationship AutoDetected_b5aff732-6b24-48c2-a026-ab5537544d62
+	isActive: false
+	fromColumn: 'match_prediction featurex_x'.stage_id
+	toColumn: tournament_stages.stage_id
+
+relationship AutoDetected_f618b3d7-6e00-4705-a655-95021c7a8601
+	fromColumn: matches.venue_id
+	toColumn: venue.venue_id
+
+relationship AutoDetected_84ce825e-9224-43ef-bcd9-28b4d533e7b2
+	isActive: false
+	fromColumn: 'match_prediction features'.venue_id
+	toColumn: venue.venue_id
+
+relationship AutoDetected_e258bf82-4cc7-479f-a4b4-7a8724d8993c
+	isActive: false
+	fromColumn: 'match_prediction featurex_x'.venue_id
+	toColumn: venue.venue_id
+
+relationship AutoDetected_3d29c398-7c9e-48f2-af27-d7c8dc091391
+	fromColumn: matches.referee_id
+	toColumn: referees.referee_id
+
+relationship AutoDetected_d345a430-2846-4f7b-b414-b8e3c4ac21cc
+	isActive: false
+	fromColumn: 'match_prediction features'.referee_id
+	toColumn: referees.referee_id
+
+relationship AutoDetected_9c9315e7-c964-448b-9e8a-e722ce96743b
+	isActive: false
+	fromColumn: 'match_prediction featurex_x'.referee_id
+	toColumn: referees.referee_id
+
+relationship AutoDetected_1fc8f2b0-3a8c-42d5-9e5c-fd705c12151c
+	isActive: false
+	fromColumn: match_details.stage_name
+	toColumn: tournament_stages.stage_name
+
+relationship AutoDetected_f3fd5ac3-90cb-48f6-ac41-14084867ee9c
+	isActive: false
+	fromColumn: match_details.stadium_name
+	toColumn: venue.stadium_name
+
+relationship AutoDetected_9c78aa02-eeba-4db0-94e0-080aaa2819bc
+	fromColumn: match_events.team_id
+	toColumn: teams.team_id
+
+relationship AutoDetected_12b9ab91-ff4b-4755-b5c2-74d2c895ae71
+	fromColumn: match_lineups.team_id
+	toColumn: teams.team_id
+
+relationship AutoDetected_955ed284-da3f-47e9-bcde-b20ab80c998b
+	fromColumn: match_team_stats.team_id
+	toColumn: teams.team_id
+
+relationship AutoDetected_189f7ed0-d4e9-46eb-bb7e-43cb327c19aa
+	isActive: false
+	fromColumn: player_stats.team_id
+	toColumn: teams.team_id
+
+relationship AutoDetected_58d22eff-e649-47c3-aa3f-936a0d649bcf
+	isActive: false
+	fromColumn: 'squads and players'.team_id
+	toColumn: teams.team_id
+
+relationship AutoDetected_779bb171-bddd-4ae5-bd1b-a9ac96ac2393
+	isActive: false
+	fromColumn: match_events.player_id
+	toColumn: player_stats.player_id
+
+relationship AutoDetected_56416e87-ec94-40a3-a0c6-5ad5fc6d1ec8
+	isActive: false
+	fromColumn: match_lineups.player_id
+	toColumn: player_stats.player_id
+
+relationship AutoDetected_964d1fcf-fed8-46e0-bd3d-5043a979a3ae
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'squads and players'.player_id
+	toColumn: player_stats.player_id
+
+relationship ImageCountries_Teams
+	fromColumn: teams.team_id
+	toColumn: country_images.team_id
+
+relationship Teams_ImagePlayers
+	fromColumn: player_images.team_id
+	toColumn: teams.team_id
+
+relationship ImagePlayers_PlayerStats
+	fromColumn: player_stats.player_id
+	toColumn: player_images.player_id
+
+relationship ImagePlayers_Squads
+	fromColumn: 'squads and players'.player_id
+	toColumn: player_images.player_id

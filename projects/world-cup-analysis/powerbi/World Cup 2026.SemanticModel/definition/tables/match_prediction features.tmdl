@@ -1,0 +1,638 @@
+table 'match_prediction features'
+	lineageTag: 3367e0a0-c1b3-4111-bc41-13d081dd1d56
+
+	column match_id
+		dataType: int64
+		formatString: 0
+		lineageTag: b4ecc6c4-0517-4365-b33d-3563c1aec6d8
+		summarizeBy: none
+		sourceColumn: match_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 04d8f899-57fb-477c-88c0-70d3998d8da6
+		summarizeBy: none
+		sourceColumn: date
+
+		variation Variation
+			isDefault
+			relationship: 3e2e51d5-33ee-4a38-9f83-e48db850a0d9
+			defaultHierarchy: LocalDateTable_cfee8ad3-f66c-4190-8d2e-5b96005092b7.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column kickoff_time_utc
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: fb501800-590d-47cc-ad8d-eca57eda89c1
+		summarizeBy: none
+		sourceColumn: kickoff_time_utc
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column stage_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 827e9b99-8555-43e5-8339-dde5557efeac
+		summarizeBy: sum
+		sourceColumn: stage_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_knockout
+		dataType: int64
+		formatString: 0
+		lineageTag: acc7b0c3-037a-4221-87e2-9ac033d745f6
+		summarizeBy: sum
+		sourceColumn: is_knockout
+
+		annotation SummarizationSetBy = Automatic
+
+	column home_team_id
+		dataType: int64
+		formatString: 0
+		lineageTag: cfdac8b2-8f47-418f-aca7-9a98820dcbd4
+		summarizeBy: sum
+		sourceColumn: home_team_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column home_team_name
+		dataType: string
+		lineageTag: 99ca597a-fc19-41ba-b860-e01dbbbceab0
+		summarizeBy: none
+		sourceColumn: home_team_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column home_fifa_code
+		dataType: string
+		lineageTag: 36f506ad-c0b7-472a-a9dc-bb6a01902a85
+		summarizeBy: none
+		sourceColumn: home_fifa_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column home_confederation
+		dataType: string
+		lineageTag: 9bfcc0df-72c0-4ce9-ad93-2ff0d2b8316d
+		summarizeBy: none
+		sourceColumn: home_confederation
+
+		annotation SummarizationSetBy = Automatic
+
+	column away_team_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 56846ad5-48a1-4f69-a641-3aabfe51b682
+		summarizeBy: sum
+		sourceColumn: away_team_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column away_team_name
+		dataType: string
+		lineageTag: c2c56029-5364-40ac-8c03-936743568dbf
+		summarizeBy: none
+		sourceColumn: away_team_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column away_fifa_code
+		dataType: string
+		lineageTag: 4ab95358-16ca-4081-ae30-55905db2b5cb
+		summarizeBy: none
+		sourceColumn: away_fifa_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column away_confederation
+		dataType: string
+		lineageTag: 35b5010a-b1f3-4a92-b556-dad304dacfdf
+		summarizeBy: none
+		sourceColumn: away_confederation
+
+		annotation SummarizationSetBy = Automatic
+
+	column venue_id
+		dataType: int64
+		formatString: 0
+		lineageTag: e0638ae8-33a1-4c62-b866-b7a44d49a8f9
+		summarizeBy: sum
+		sourceColumn: venue_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column stadium_name
+		dataType: string
+		lineageTag: 15204728-4021-42df-a673-882f1b5125d2
+		summarizeBy: none
+		sourceColumn: stadium_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column venue_city
+		dataType: string
+		lineageTag: 71cc209a-124e-48a2-82f0-d267c5b2655a
+		summarizeBy: none
+		sourceColumn: venue_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column venue_country
+		dataType: string
+		lineageTag: 80eb46d6-70ca-4574-a56c-f9ce9a312398
+		summarizeBy: none
+		sourceColumn: venue_country
+
+		annotation SummarizationSetBy = Automatic
+
+	column venue_capacity
+		dataType: int64
+		formatString: 0
+		lineageTag: 82e8b6eb-9765-43cb-82a1-dc9cc450f8c4
+		summarizeBy: sum
+		sourceColumn: venue_capacity
+
+		annotation SummarizationSetBy = Automatic
+
+	column venue_elevation_meters
+		dataType: int64
+		formatString: 0
+		lineageTag: 5a90ebcc-824c-402c-8a96-f1dc4c53cf37
+		summarizeBy: sum
+		sourceColumn: venue_elevation_meters
+
+		annotation SummarizationSetBy = Automatic
+
+	column referee_id
+		dataType: int64
+		formatString: 0
+		lineageTag: eab71da7-b140-48b6-9d9f-a13acb8a97b1
+		summarizeBy: sum
+		sourceColumn: referee_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column referee_name
+		dataType: string
+		lineageTag: 97a251d2-700e-4edc-b960-2715683c0504
+		summarizeBy: none
+		sourceColumn: referee_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column referee_avg_cards
+		dataType: double
+		lineageTag: f2ed0a72-cc3e-4be9-bb9e-f78222acbb01
+		summarizeBy: sum
+		sourceColumn: referee_avg_cards
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column home_fifa_rank
+		dataType: int64
+		formatString: 0
+		lineageTag: d7e51ed1-9bd0-4724-957e-8a9f456a944c
+		summarizeBy: sum
+		sourceColumn: home_fifa_rank
+
+		annotation SummarizationSetBy = Automatic
+
+	column away_fifa_rank
+		dataType: int64
+		formatString: 0
+		lineageTag: d26f4b7f-5c34-4a72-9086-39ae7816d44c
+		summarizeBy: sum
+		sourceColumn: away_fifa_rank
+
+		annotation SummarizationSetBy = Automatic
+
+	column home_elo
+		dataType: int64
+		formatString: 0
+		lineageTag: ef5efda5-43f7-4849-b56a-7be66eedf56d
+		summarizeBy: sum
+		sourceColumn: home_elo
+
+		annotation SummarizationSetBy = Automatic
+
+	column away_elo
+		dataType: int64
+		formatString: 0
+		lineageTag: 7549bcec-2f27-4a03-b149-0be4a2a63620
+		summarizeBy: sum
+		sourceColumn: away_elo
+
+		annotation SummarizationSetBy = Automatic
+
+	column home_is_host
+		dataType: int64
+		formatString: 0
+		lineageTag: f228edd4-1a5c-4c73-8efa-933f04d019ad
+		summarizeBy: sum
+		sourceColumn: home_is_host
+
+		annotation SummarizationSetBy = Automatic
+
+	column away_is_host
+		dataType: int64
+		formatString: 0
+		lineageTag: 71b84ae0-30d1-4f06-a1e0-98dcfed649d3
+		summarizeBy: sum
+		sourceColumn: away_is_host
+
+		annotation SummarizationSetBy = Automatic
+
+	column home_squad_avg_age
+		dataType: double
+		lineageTag: 727ae136-d2d9-4f83-b5cc-a78a35007c6e
+		summarizeBy: sum
+		sourceColumn: home_squad_avg_age
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column away_squad_avg_age
+		dataType: double
+		lineageTag: dd951124-8ff7-4dc8-8755-63506a95393e
+		summarizeBy: sum
+		sourceColumn: away_squad_avg_age
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column home_squad_total_caps
+		dataType: int64
+		formatString: 0
+		lineageTag: 5d797a57-b874-4804-b357-7eab215096e7
+		summarizeBy: sum
+		sourceColumn: home_squad_total_caps
+
+		annotation SummarizationSetBy = Automatic
+
+	column away_squad_total_caps
+		dataType: int64
+		formatString: 0
+		lineageTag: 0e6b1207-a01b-456c-a292-04ace5dfe707
+		summarizeBy: sum
+		sourceColumn: away_squad_total_caps
+
+		annotation SummarizationSetBy = Automatic
+
+	column home_squad_total_value_eur
+		dataType: int64
+		formatString: 0
+		lineageTag: fc3c3332-f3bb-4afb-b81f-62f70a385bb1
+		summarizeBy: sum
+		sourceColumn: home_squad_total_value_eur
+
+		annotation SummarizationSetBy = Automatic
+
+	column away_squad_total_value_eur
+		dataType: int64
+		formatString: 0
+		lineageTag: 26605e07-4313-4dc2-bd82-8e45c4b49816
+		summarizeBy: sum
+		sourceColumn: away_squad_total_value_eur
+
+		annotation SummarizationSetBy = Automatic
+
+	column home_squad_avg_value_eur
+		dataType: double
+		lineageTag: 3f83e23c-81a6-4021-b401-69181a7ecf88
+		summarizeBy: sum
+		sourceColumn: home_squad_avg_value_eur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column away_squad_avg_value_eur
+		dataType: double
+		lineageTag: e315e2b4-af73-4e27-b5e9-f1a58ec17926
+		summarizeBy: sum
+		sourceColumn: away_squad_avg_value_eur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column home_rest_days
+		dataType: int64
+		formatString: 0
+		lineageTag: f04b41f3-168a-4f64-ab8b-fac3a2752949
+		summarizeBy: sum
+		sourceColumn: home_rest_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column away_rest_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 79620ab6-1ad8-4a8b-bfbf-a830e000eead
+		summarizeBy: sum
+		sourceColumn: away_rest_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column home_prev_avg_goals_scored
+		dataType: double
+		lineageTag: e7c63d84-9402-44fb-9341-1e86f7aa3f21
+		summarizeBy: sum
+		sourceColumn: home_prev_avg_goals_scored
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column home_prev_avg_goals_conceded
+		dataType: double
+		lineageTag: b3d1181c-aa3e-4b38-8cdb-2b9624144771
+		summarizeBy: sum
+		sourceColumn: home_prev_avg_goals_conceded
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column away_prev_avg_goals_scored
+		dataType: double
+		lineageTag: 9bb32035-d028-4a0c-a642-78127cc0e168
+		summarizeBy: sum
+		sourceColumn: away_prev_avg_goals_scored
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column away_prev_avg_goals_conceded
+		dataType: double
+		lineageTag: 50d7a17d-c0b9-477c-9d76-6c5b4f218e52
+		summarizeBy: sum
+		sourceColumn: away_prev_avg_goals_conceded
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column home_prev_avg_possession
+		dataType: double
+		lineageTag: 509ca98a-f3a8-4cb5-a681-8d93638277aa
+		summarizeBy: sum
+		sourceColumn: home_prev_avg_possession
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column away_prev_avg_possession
+		dataType: double
+		lineageTag: f1cab1f5-74c8-4265-8966-5cf20d68aa26
+		summarizeBy: sum
+		sourceColumn: away_prev_avg_possession
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column home_prev_avg_shots
+		dataType: double
+		lineageTag: d03089c4-1542-44a9-b600-4dcd509dd660
+		summarizeBy: sum
+		sourceColumn: home_prev_avg_shots
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column away_prev_avg_shots
+		dataType: double
+		lineageTag: a62f5663-bcbb-4afd-86d1-dc5d43aa8421
+		summarizeBy: sum
+		sourceColumn: away_prev_avg_shots
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column home_prev_avg_shots_on_target
+		dataType: double
+		lineageTag: 350ee738-1f47-4b89-8505-110187381084
+		summarizeBy: sum
+		sourceColumn: home_prev_avg_shots_on_target
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column away_prev_avg_shots_on_target
+		dataType: double
+		lineageTag: cc225ef8-5bac-4894-9449-5719ace5ee16
+		summarizeBy: sum
+		sourceColumn: away_prev_avg_shots_on_target
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column home_prev_avg_saves
+		dataType: double
+		lineageTag: a21e6379-7927-4b91-b244-d6cae629a626
+		summarizeBy: sum
+		sourceColumn: home_prev_avg_saves
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column away_prev_avg_saves
+		dataType: double
+		lineageTag: c064a106-ec77-4de4-877e-db39fc2a0e33
+		summarizeBy: sum
+		sourceColumn: away_prev_avg_saves
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column home_prev_avg_corners
+		dataType: double
+		lineageTag: a52fd8af-1b35-4a98-a027-76ca2ab2904c
+		summarizeBy: sum
+		sourceColumn: home_prev_avg_corners
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column away_prev_avg_corners
+		dataType: double
+		lineageTag: 9868d4bb-b32f-4d31-9d27-20e465afeecf
+		summarizeBy: sum
+		sourceColumn: away_prev_avg_corners
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column home_prev_avg_fouls
+		dataType: double
+		lineageTag: fcf3a0f6-63c5-41d1-a36a-a55c98df307e
+		summarizeBy: sum
+		sourceColumn: home_prev_avg_fouls
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column away_prev_avg_fouls
+		dataType: double
+		lineageTag: a776f46f-5c33-49a0-9cb8-626be7406c90
+		summarizeBy: sum
+		sourceColumn: away_prev_avg_fouls
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column home_prev_avg_offsides
+		dataType: double
+		lineageTag: 99d22a51-72c8-49de-9f9f-4c8d65999d0e
+		summarizeBy: sum
+		sourceColumn: home_prev_avg_offsides
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column away_prev_avg_offsides
+		dataType: double
+		lineageTag: f7e35683-bfc7-48de-a30a-6aa6b23732cf
+		summarizeBy: sum
+		sourceColumn: away_prev_avg_offsides
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column home_prev_avg_xg_scored
+		dataType: double
+		lineageTag: adab8475-15f7-48d3-8f6c-e5aed14b06ed
+		summarizeBy: sum
+		sourceColumn: home_prev_avg_xg_scored
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column home_prev_avg_xg_conceded
+		dataType: double
+		lineageTag: 4d9f97e3-6e35-4017-9514-31361589c454
+		summarizeBy: sum
+		sourceColumn: home_prev_avg_xg_conceded
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column away_prev_avg_xg_scored
+		dataType: double
+		lineageTag: 0a4178ad-2b2d-4e64-a8b6-240d017810bd
+		summarizeBy: sum
+		sourceColumn: away_prev_avg_xg_scored
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column away_prev_avg_xg_conceded
+		dataType: double
+		lineageTag: acde77c4-4a64-4eaa-8605-58a9a5754757
+		summarizeBy: sum
+		sourceColumn: away_prev_avg_xg_conceded
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column home_score
+		dataType: int64
+		formatString: 0
+		lineageTag: a0870e7f-ca98-4574-8391-c0a071b365c5
+		summarizeBy: sum
+		sourceColumn: home_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column away_score
+		dataType: int64
+		formatString: 0
+		lineageTag: 99725414-3381-47eb-8c8c-e46f72192087
+		summarizeBy: sum
+		sourceColumn: away_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column result_type
+		dataType: string
+		lineageTag: c54e2362-89e4-4266-a6c5-d9fe29a28bf0
+		summarizeBy: none
+		sourceColumn: result_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column home_xg
+		dataType: double
+		lineageTag: e295b521-f994-43c5-bd85-e98005862fdc
+		summarizeBy: sum
+		sourceColumn: home_xg
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column away_xg
+		dataType: double
+		lineageTag: ea6fb47d-80ef-4037-a11f-4936b6e42e7a
+		summarizeBy: sum
+		sourceColumn: away_xg
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column match_result
+		dataType: string
+		lineageTag: f367f729-46ec-4556-95b0-11ed540d89d8
+		summarizeBy: none
+		sourceColumn: match_result
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'match_prediction features' = m
+		mode: import
+		source =
+				let
+				  Source = Folder.Files("C:\PowerBIData\world-cup"),
+				    #"C:\PowerBIData\world-cup\_match_prediction_features csv" = Source{[#"Folder Path"="C:\PowerBIData\world-cup\",Name="match_prediction_features.csv"]}[Content],
+				    #"Imported CSV" = Csv.Document(#"C:\PowerBIData\world-cup\_match_prediction_features csv",[Delimiter=",", Columns=66, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Imported CSV", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"match_id", Int64.Type}, {"date", type date}, {"kickoff_time_utc", type time}, {"stage_id", Int64.Type}, {"is_knockout", Int64.Type}, {"home_team_id", Int64.Type}, {"home_team_name", type text}, {"home_fifa_code", type text}, {"home_confederation", type text}, {"away_team_id", Int64.Type}, {"away_team_name", type text}, {"away_fifa_code", type text}, {"away_confederation", type text}, {"venue_id", Int64.Type}, {"stadium_name", type text}, {"venue_city", type text}, {"venue_country", type text}, {"venue_capacity", Int64.Type}, {"venue_elevation_meters", Int64.Type}, {"referee_id", Int64.Type}, {"referee_name", type text}, {"referee_avg_cards", type number}, {"home_fifa_rank", Int64.Type}, {"away_fifa_rank", Int64.Type}, {"home_elo", Int64.Type}, {"away_elo", Int64.Type}, {"home_is_host", Int64.Type}, {"away_is_host", Int64.Type}, {"home_squad_avg_age", type number}, {"away_squad_avg_age", type number}, {"home_squad_total_caps", Int64.Type}, {"away_squad_total_caps", Int64.Type}, {"home_squad_total_value_eur", Int64.Type}, {"away_squad_total_value_eur", Int64.Type}, {"home_squad_avg_value_eur", type number}, {"away_squad_avg_value_eur", type number}, {"home_rest_days", Int64.Type}, {"away_rest_days", Int64.Type}, {"home_prev_avg_goals_scored", type number}, {"home_prev_avg_goals_conceded", type number}, {"away_prev_avg_goals_scored", type number}, {"away_prev_avg_goals_conceded", type number}, {"home_prev_avg_possession", type number}, {"away_prev_avg_possession", type number}, {"home_prev_avg_shots", type number}, {"away_prev_avg_shots", type number}, {"home_prev_avg_shots_on_target", type number}, {"away_prev_avg_shots_on_target", type number}, {"home_prev_avg_saves", type number}, {"away_prev_avg_saves", type number}, {"home_prev_avg_corners", type number}, {"away_prev_avg_corners", type number}, {"home_prev_avg_fouls", type number}, {"away_prev_avg_fouls", type number}, {"home_prev_avg_offsides", type number}, {"away_prev_avg_offsides", type number}, {"home_prev_avg_xg_scored", type number}, {"home_prev_avg_xg_conceded", type number}, {"away_prev_avg_xg_scored", type number}, {"away_prev_avg_xg_conceded", type number}, {"home_score", Int64.Type}, {"away_score", Int64.Type}, {"result_type", type text}, {"home_xg", type number}, {"away_xg", type number}, {"match_result", type text}})
+				in
+				  #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,80 @@
+table match_lineups
+	lineageTag: f871535b-5519-41ce-a897-131a41ce7218
+
+	column lineup_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 551064c5-1fe2-41db-abb3-1710b92fec95
+		summarizeBy: sum
+		sourceColumn: lineup_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column match_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 210872ef-ffbb-4bcc-8ab7-86c5882ff7d3
+		summarizeBy: none
+		sourceColumn: match_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column player_id
+		dataType: int64
+		formatString: 0
+		lineageTag: a846aeed-487e-497f-96d6-05c4d2d9d24b
+		summarizeBy: sum
+		sourceColumn: player_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column team_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 348960fe-1382-4ce0-9331-77fa2b995838
+		summarizeBy: none
+		sourceColumn: team_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_starting_xi
+		dataType: int64
+		formatString: 0
+		lineageTag: b195b76b-7390-49d8-9c55-6b06c09fa820
+		summarizeBy: sum
+		sourceColumn: is_starting_xi
+
+		annotation SummarizationSetBy = Automatic
+
+	column tactical_position
+		dataType: string
+		lineageTag: 5bbdceca-280e-4191-ab9f-c626ebd04bcf
+		summarizeBy: none
+		sourceColumn: tactical_position
+
+		annotation SummarizationSetBy = Automatic
+
+	column minutes_played
+		dataType: int64
+		formatString: 0
+		lineageTag: f0d4d4a7-9164-47da-90fb-3f1860bd1e8b
+		summarizeBy: sum
+		sourceColumn: minutes_played
+
+		annotation SummarizationSetBy = Automatic
+
+	partition match_lineups = m
+		mode: import
+		source =
+				let
+				  Source = Folder.Files("C:\PowerBIData\world-cup"),
+				    #"C:\PowerBIData\world-cup\_match_lineups csv" = Source{[#"Folder Path"="C:\PowerBIData\world-cup\",Name="match_lineups.csv"]}[Content],
+				    #"Imported CSV" = Csv.Document(#"C:\PowerBIData\world-cup\_match_lineups csv",[Delimiter=",", Columns=7, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Imported CSV", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"lineup_id", Int64.Type}, {"match_id", Int64.Type}, {"player_id", Int64.Type}, {"team_id", Int64.Type}, {"is_starting_xi", Int64.Type}, {"tactical_position", type text}, {"minutes_played", Int64.Type}})
+				in
+				  #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,120 @@
+table loans
+	lineageTag: 115ea626-5448-4226-9fa2-20177bf32389
+
+	measure 'Loan Count' = COUNTROWS ( Loans )
+		formatString: #,0
+		displayFolder: Loans
+		lineageTag: 07771172-84fa-4ea5-b784-f1e30f04111f
+
+	measure 'Recorded Loan Amount' = SUM ( Loans[loan_amount] )
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: Loans
+		lineageTag: 0c236adc-7311-4816-bccf-6c6617a5fee1
+
+	measure Borrowers = DISTINCTCOUNT ( Loans[customer_id] )
+		formatString: #,0
+		displayFolder: Loans
+		lineageTag: 874c390d-cfed-4bb0-9a4b-dcc60469b515
+
+	measure 'Approved Loans' = CALCULATE ( [Loan Count], KEEPFILTERS ( Loans[loan_status] = "Approved" ) )
+		formatString: #,0
+		displayFolder: Loans
+		lineageTag: 17432cb0-c61d-4ad3-9c18-2a8799315330
+
+	measure 'Pending Loans' = CALCULATE ( [Loan Count], KEEPFILTERS ( Loans[loan_status] = "Pending" ) )
+		formatString: #,0
+		displayFolder: Loans
+		lineageTag: 104390e8-bcd4-4368-8bb9-a8ba98a95a69
+
+	measure 'Defaulted Loans' = CALCULATE ( [Loan Count], KEEPFILTERS ( Loans[loan_status] = "Defaulted" ) )
+		formatString: #,0
+		displayFolder: Loans
+		lineageTag: 5dc63243-9702-4243-8764-423ecca66ede
+
+	measure 'Defaulted Share of All Records' = DIVIDE ( [Defaulted Loans], [Loan Count] )
+		formatString: 0.0%
+		displayFolder: Loans
+		lineageTag: 1178b5c3-fe53-4692-a83b-cfd038458474
+
+	measure 'Defaulted Share of Decided Loans' = DIVIDE ( [Defaulted Loans], [Approved Loans] + [Defaulted Loans] )
+		formatString: 0.0%
+		displayFolder: Loans
+		lineageTag: 8870f555-dcd9-4247-b083-facbc2f460ec
+
+	measure 'Defaulted Recorded Amount' = CALCULATE ( [Recorded Loan Amount], KEEPFILTERS ( Loans[loan_status] = "Defaulted" ) )
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: Loans
+		lineageTag: 953a8db5-3a4f-43d3-a32d-453bffa7b921
+
+	measure 'Amount Weighted Interest Rate' = DIVIDE ( SUMX ( Loans, Loans[loan_amount] * Loans[interest_rate] ), [Recorded Loan Amount] * 100 )
+		formatString: 0.0%
+		displayFolder: Loans
+		lineageTag: 31c7d219-e1c3-4ceb-a4ef-0e7ad68ba671
+
+	column loan_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 09b7eeb5-c7aa-4a18-bcef-b77de273d598
+		summarizeBy: none
+		sourceColumn: loan_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 76720b55-acb0-4f9e-8bdc-b26ce78752ec
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column branch_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 39dac7e3-a424-40f2-8dcb-b296d81d3c7f
+		summarizeBy: none
+		sourceColumn: branch_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column loan_amount
+		dataType: decimal
+		lineageTag: d72e4ba1-641a-448d-9f3f-1e907e974819
+		summarizeBy: sum
+		sourceColumn: loan_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column interest_rate
+		dataType: double
+		lineageTag: c7a33432-5c41-4a65-9aae-752ae0ca7cb0
+		summarizeBy: sum
+		sourceColumn: interest_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column loan_status
+		dataType: string
+		lineageTag: cc29c258-7488-4885-8008-bdf5486e02e0
+		summarizeBy: none
+		sourceColumn: loan_status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition loans = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\PowerBIData\bank\loans.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Selected = Table.SelectColumns(Headers, {"loan_id", "customer_id", "branch_id", "loan_amount", "interest_rate", "loan_status"}),
+				    Typed = Table.TransformColumnTypes(Selected, {{"loan_id", Int64.Type}, {"customer_id", Int64.Type}, {"branch_id", Int64.Type}, {"loan_amount", Currency.Type}, {"interest_rate", type number}, {"loan_status", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

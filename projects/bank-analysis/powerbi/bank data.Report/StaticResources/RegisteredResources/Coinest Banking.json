@@ -1,0 +1,39 @@
+{
+  "name": "Coinest Banking.json",
+  "dataColors": [
+    "#1C443A",
+    "#B9F397",
+    "#608E76",
+    "#805500",
+    "#9B3836",
+    "#A9BEB1"
+  ],
+  "background": "#F8F9F8",
+  "foreground": "#172E27",
+  "tableAccent": "#1C443A",
+  "good": "#235746",
+  "neutral": "#805500",
+  "bad": "#9B3836",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 13,
+      "color": "#172E27"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 11,
+      "color": "#50635B"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 28,
+      "color": "#172E27"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 11,
+      "color": "#172E27"
+    }
+  }
+}

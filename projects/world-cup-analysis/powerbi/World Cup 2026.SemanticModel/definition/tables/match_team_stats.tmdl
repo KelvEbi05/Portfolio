@@ -1,0 +1,131 @@
+table match_team_stats
+	lineageTag: 9acb6408-5d63-430b-9898-5f1cefbaee5f
+
+	column match_id
+		dataType: int64
+		formatString: 0
+		lineageTag: f4a8ebf9-6260-4b9c-a6fa-f665597bfc0d
+		summarizeBy: none
+		sourceColumn: match_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column team_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 0e6beda8-a9bd-492b-8b77-550642d6b95b
+		summarizeBy: none
+		sourceColumn: team_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column possession_pct
+		dataType: int64
+		formatString: 0
+		lineageTag: d6f0e6f2-ad08-457d-b192-e1fb28096f41
+		summarizeBy: sum
+		sourceColumn: possession_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_shots
+		dataType: int64
+		formatString: 0
+		lineageTag: cd79fff0-b4bd-46bf-9a7a-798925abe6b2
+		summarizeBy: sum
+		sourceColumn: total_shots
+
+		annotation SummarizationSetBy = Automatic
+
+	column shots_on_target
+		dataType: int64
+		formatString: 0
+		lineageTag: 7ab0adff-3a88-44d3-a7a5-d226e7ca09cf
+		summarizeBy: sum
+		sourceColumn: shots_on_target
+
+		annotation SummarizationSetBy = Automatic
+
+	column corners
+		dataType: int64
+		formatString: 0
+		lineageTag: 2fb8ac27-349e-4e74-a02b-039c65e7aba8
+		summarizeBy: sum
+		sourceColumn: corners
+
+		annotation SummarizationSetBy = Automatic
+
+	column fouls
+		dataType: int64
+		formatString: 0
+		lineageTag: 511c2528-c158-4673-859d-8266b3b3dcd8
+		summarizeBy: sum
+		sourceColumn: fouls
+
+		annotation SummarizationSetBy = Automatic
+
+	column offsides
+		dataType: int64
+		formatString: 0
+		lineageTag: 0767055c-6f4c-424c-8c04-f9dbabcb0951
+		summarizeBy: sum
+		sourceColumn: offsides
+
+		annotation SummarizationSetBy = Automatic
+
+	column saves
+		dataType: int64
+		formatString: 0
+		lineageTag: 316002b3-fef3-4f77-b959-a474dd65d037
+		summarizeBy: sum
+		sourceColumn: saves
+
+		annotation SummarizationSetBy = Automatic
+
+	column player_of_the_match
+		dataType: string
+		lineageTag: d4a02920-c4ff-4472-8f32-cd6f7ce15ef4
+		summarizeBy: none
+		sourceColumn: player_of_the_match
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_source
+		dataType: string
+		lineageTag: 8026d318-3332-46d0-8b80-5eeeb303e0e1
+		summarizeBy: none
+		sourceColumn: data_source
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_updated
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c2caf5b5-b91e-433f-8754-ab5c0be95dfc
+		summarizeBy: none
+		sourceColumn: last_updated
+
+		variation Variation
+			isDefault
+			relationship: fe42dac0-455c-4ea0-ab38-6d28229b6205
+			defaultHierarchy: LocalDateTable_6399a3e3-5c94-4efe-b793-fb28b0910f12.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition match_team_stats = m
+		mode: import
+		source =
+				let
+				  Source = Folder.Files("C:\PowerBIData\world-cup"),
+				    #"C:\PowerBIData\world-cup\_match_team_stats csv" = Source{[#"Folder Path"="C:\PowerBIData\world-cup\",Name="match_team_stats.csv"]}[Content],
+				    #"Imported CSV" = Csv.Document(#"C:\PowerBIData\world-cup\_match_team_stats csv",[Delimiter=",", Columns=12, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Imported CSV", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"match_id", Int64.Type}, {"team_id", Int64.Type}, {"possession_pct", Int64.Type}, {"total_shots", Int64.Type}, {"shots_on_target", Int64.Type}, {"corners", Int64.Type}, {"fouls", Int64.Type}, {"offsides", Int64.Type}, {"saves", Int64.Type}, {"player_of_the_match", type text}, {"data_source", type text}, {"last_updated", type date}})
+				in
+				  #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table

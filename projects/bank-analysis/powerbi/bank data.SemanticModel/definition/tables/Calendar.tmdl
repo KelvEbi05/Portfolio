@@ -1,0 +1,37 @@
+table Calendar
+	lineageTag: a7d33082-6638-4fad-98a4-061b99cddd03
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: dd MMM yyyy
+		lineageTag: ff2fecf1-7712-4ece-b005-11c0815a9393
+		summarizeBy: none
+		sourceColumn: [Date]
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: ea5931a7-e624-4e5e-961d-4b766ef1a2d5
+		summarizeBy: none
+		sourceColumn: [Year]
+
+	column 'Month Start'
+		dataType: dateTime
+		formatString: MMM yyyy
+		lineageTag: 2e48827c-8bd5-415a-aaaf-107ea31ab003
+		summarizeBy: none
+		sourceColumn: [Month Start]
+
+	partition Calendar = calculated
+		mode: import
+		source =
+				VAR MinTransactionDate = MIN ( Transactions[transaction_date] )
+				VAR MaxTransactionDate = MAX ( Transactions[transaction_date] )
+				RETURN
+				    ADDCOLUMNS (
+				        CALENDAR ( MinTransactionDate, MaxTransactionDate ),
+				        "Year", YEAR ( [Date] ),
+				        "Month Start", DATE ( YEAR ( [Date] ), MONTH ( [Date] ), 1 )
+				    )

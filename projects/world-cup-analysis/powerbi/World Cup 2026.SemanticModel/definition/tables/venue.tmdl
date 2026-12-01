@@ -1,0 +1,89 @@
+table venue
+	lineageTag: 25a30932-be02-4ab6-a9ec-2094ed051477
+
+	column venue_id
+		dataType: int64
+		formatString: 0
+		lineageTag: ae175dc6-77cd-401f-b7ce-0590cfe7418e
+		summarizeBy: none
+		sourceColumn: venue_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column stadium_name
+		dataType: string
+		lineageTag: 131ffd54-e30d-4209-8e6b-7d67ca1b10f5
+		summarizeBy: none
+		sourceColumn: stadium_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: acb53076-b5b8-46da-8dc8-19a3f43dcc87
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		lineageTag: f6136a7d-50b2-4b99-be7b-d00532f9c4ba
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column capacity
+		dataType: int64
+		formatString: 0
+		lineageTag: 0498f92d-db5c-413f-955c-2c9f90501ad8
+		summarizeBy: none
+		sourceColumn: capacity
+
+		annotation SummarizationSetBy = Automatic
+
+	column latitude
+		dataType: double
+		lineageTag: a0aabdce-5141-4156-b157-b4d1e3263f86
+		summarizeBy: none
+		sourceColumn: latitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column longitude
+		dataType: double
+		lineageTag: 1be6b336-7b08-49a5-ac1c-adf9ddf47eb2
+		summarizeBy: none
+		sourceColumn: longitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column elevation_meters
+		dataType: int64
+		formatString: 0
+		lineageTag: 19205385-98b0-4430-aff6-63bc1fe9d35f
+		summarizeBy: none
+		sourceColumn: elevation_meters
+
+		annotation SummarizationSetBy = Automatic
+
+	partition venue = m
+		mode: import
+		source =
+				let
+				  Source = Folder.Files("C:\PowerBIData\world-cup"),
+				    #"C:\PowerBIData\world-cup\_venues csv" = Source{[#"Folder Path"="C:\PowerBIData\world-cup\",Name="venues.csv"]}[Content],
+				    #"Imported CSV" = Csv.Document(#"C:\PowerBIData\world-cup\_venues csv",[Delimiter=",", Columns=8, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Imported CSV", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"venue_id", Int64.Type}, {"stadium_name", type text}, {"city", type text}, {"country", type text}, {"capacity", Int64.Type}, {"latitude", type number}, {"longitude", type number}, {"elevation_meters", Int64.Type}})
+				in
+				  #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table

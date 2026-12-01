@@ -1,0 +1,41 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-NG
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["matches","match_details","match_events","match_lineups","match_prediction features","match_prediction featurex_x","match_prediction_features_Y","match_team_stats","player_stats","referees","squads and players","teams","tournament_stages","venue"]
+
+annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
+
+ref table matches
+ref table DateTableTemplate_d1041e60-1822-451c-8f8f-808895eb4af3
+ref table LocalDateTable_ba074c80-e108-4533-b59d-f842985514c8
+ref table match_details
+ref table LocalDateTable_59799653-cb37-4cb6-b41a-d0f11f6cbd5f
+ref table match_events
+ref table match_lineups
+ref table 'match_prediction features'
+ref table LocalDateTable_cfee8ad3-f66c-4190-8d2e-5b96005092b7
+ref table 'match_prediction featurex_x'
+ref table LocalDateTable_b57eab75-05ec-4bdd-bf6c-5b873fd36157
+ref table match_prediction_features_Y
+ref table match_team_stats
+ref table LocalDateTable_6399a3e3-5c94-4efe-b793-fb28b0910f12
+ref table player_stats
+ref table LocalDateTable_9b4780f7-747b-4fe4-8db2-9edc032310ae
+ref table referees
+ref table 'squads and players'
+ref table LocalDateTable_7bf66bf5-742d-46f3-b5d1-a8ff7fd559a2
+ref table teams
+ref table tournament_stages
+ref table venue
+ref table country_images
+ref table player_images
+
+ref cultureInfo en-US

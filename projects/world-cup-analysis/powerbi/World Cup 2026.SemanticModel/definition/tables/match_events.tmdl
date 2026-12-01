@@ -1,0 +1,71 @@
+table match_events
+	lineageTag: dff36e58-3a2c-4e9a-ab87-fd4342ac93f7
+
+	column event_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 664504c9-d0a7-41f5-adbf-e35c250cba81
+		summarizeBy: sum
+		sourceColumn: event_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column match_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 7953711a-b9cc-404c-8ac9-eb7ab5c238a0
+		summarizeBy: none
+		sourceColumn: match_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column minute
+		dataType: int64
+		formatString: 0
+		lineageTag: e88e7fab-d2b5-4c93-a058-12c688320d5b
+		summarizeBy: sum
+		sourceColumn: minute
+
+		annotation SummarizationSetBy = Automatic
+
+	column event_type
+		dataType: string
+		lineageTag: b1c8ac9a-71e7-4fd3-a1c3-7417fa79af38
+		summarizeBy: none
+		sourceColumn: event_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column team_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 913a7a0e-75a2-4c59-a97c-e8cfc0f05f16
+		summarizeBy: none
+		sourceColumn: team_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column player_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 386ec617-12cd-45ed-bb52-709a812ca497
+		summarizeBy: sum
+		sourceColumn: player_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition match_events = m
+		mode: import
+		source =
+				let
+				  Source = Folder.Files("C:\PowerBIData\world-cup"),
+				    #"C:\PowerBIData\world-cup\_match_events csv" = Source{[#"Folder Path"="C:\PowerBIData\world-cup\",Name="match_events.csv"]}[Content],
+				    #"Imported CSV" = Csv.Document(#"C:\PowerBIData\world-cup\_match_events csv",[Delimiter=",", Columns=6, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Imported CSV", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"event_id", Int64.Type}, {"match_id", Int64.Type}, {"minute", Int64.Type}, {"event_type", type text}, {"team_id", Int64.Type}, {"player_id", Int64.Type}})
+				in
+				  #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,34 @@
+{
+  "name": "Touchline Dark.json",
+  "dataColors": [
+    "#6EE5FF",
+    "#AFC6D8",
+    "#468EAA",
+    "#C2B69A"
+  ],
+  "background": "#17232C",
+  "foreground": "#F4F8FA",
+  "tableAccent": "#6EE5FF",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI",
+      "fontSize": 12,
+      "color": "#F4F8FA"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#A5BAC7"
+    },
+    "callout": {
+      "fontFace": "Segoe UI",
+      "fontSize": 29,
+      "color": "#6EE5FF"
+    },
+    "header": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#F4F8FA"
+    }
+  }
+}

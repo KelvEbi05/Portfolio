@@ -1,0 +1,222 @@
+table match_details
+	lineageTag: 844e5489-45aa-4db8-866b-fa537b169e2e
+
+	column match_id
+		dataType: int64
+		formatString: 0
+		lineageTag: c49a2468-1cec-4f90-ad7d-342f1960a90b
+		summarizeBy: none
+		sourceColumn: match_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: db8448ca-d8f7-42fd-9b1e-61372a007212
+		summarizeBy: none
+		sourceColumn: date
+
+		variation Variation
+			isDefault
+			relationship: d072b22f-7dcd-4b7d-b42d-147fe57b47de
+			defaultHierarchy: LocalDateTable_59799653-cb37-4cb6-b41a-d0f11f6cbd5f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column kickoff_time_utc
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 08bab8b9-bf78-47c4-a201-fbeaa7e75a80
+		summarizeBy: none
+		sourceColumn: kickoff_time_utc
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column stage_name
+		dataType: string
+		lineageTag: ab378378-3f31-4ab9-9682-96d0007bb0a9
+		summarizeBy: none
+		sourceColumn: stage_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column stadium_name
+		dataType: string
+		lineageTag: 278b7986-7070-4f3b-bbf4-81e4d409fec4
+		summarizeBy: none
+		sourceColumn: stadium_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: 8f68f4b0-aa51-462a-b8e2-80c674cd9bbc
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		lineageTag: 694dd76b-5619-4d55-ac67-1ee8f17c9cd5
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column home_team_name
+		dataType: string
+		lineageTag: 3a77e875-86f7-4754-803b-198f3b2b7d04
+		summarizeBy: none
+		sourceColumn: home_team_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column home_fifa_code
+		dataType: string
+		lineageTag: 508611fc-b6ca-4290-bb7a-9bcdabb4d31d
+		summarizeBy: none
+		sourceColumn: home_fifa_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column away_team_name
+		dataType: string
+		lineageTag: 2b4d537d-832a-43f3-8b58-6d7ebeccb7be
+		summarizeBy: none
+		sourceColumn: away_team_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column away_fifa_code
+		dataType: string
+		lineageTag: 1bb9099a-bd4f-403d-a588-1755a1578106
+		summarizeBy: none
+		sourceColumn: away_fifa_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column home_score
+		dataType: int64
+		formatString: 0
+		lineageTag: 10700f29-fbf3-4ffb-8793-200201db9b9d
+		summarizeBy: sum
+		sourceColumn: home_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column away_score
+		dataType: int64
+		formatString: 0
+		lineageTag: 033314b0-8321-454f-8f76-14fbbfa84f93
+		summarizeBy: sum
+		sourceColumn: away_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column home_penalty_score
+		dataType: int64
+		formatString: 0
+		lineageTag: 99c5c803-4c63-4adf-bb1c-72938c065de2
+		summarizeBy: sum
+		sourceColumn: home_penalty_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column away_penalty_score
+		dataType: int64
+		formatString: 0
+		lineageTag: f7514d80-9e1d-40dd-9fa3-5f48f27c5b97
+		summarizeBy: sum
+		sourceColumn: away_penalty_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: a2953d4d-7b92-498a-af93-cde83dac7a95
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column result_type
+		dataType: string
+		lineageTag: b702cf6f-bc02-428b-b81f-eb66a3d70922
+		summarizeBy: none
+		sourceColumn: result_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column home_xg
+		dataType: double
+		lineageTag: 4f204720-2a7b-4478-9625-387f0138c0e8
+		summarizeBy: sum
+		sourceColumn: home_xg
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column away_xg
+		dataType: double
+		lineageTag: f24debf7-e1a0-4929-aa9f-0b949184e429
+		summarizeBy: sum
+		sourceColumn: away_xg
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column home_goalkeeper
+		dataType: string
+		lineageTag: 8e88fe86-8fb4-4398-aa16-2b294fc79b35
+		summarizeBy: none
+		sourceColumn: home_goalkeeper
+
+		annotation SummarizationSetBy = Automatic
+
+	column away_goalkeeper
+		dataType: string
+		lineageTag: 2ec423df-8a1d-4b8b-a43e-8c3771bc28a5
+		summarizeBy: none
+		sourceColumn: away_goalkeeper
+
+		annotation SummarizationSetBy = Automatic
+
+	column player_of_the_match_name
+		dataType: string
+		lineageTag: 6f69acd6-4cfd-4072-84b8-b805db22c239
+		summarizeBy: none
+		sourceColumn: player_of_the_match_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column referee_name
+		dataType: string
+		lineageTag: f87c7aa8-44b3-4f5e-9bc8-2e1b37d53758
+		summarizeBy: none
+		sourceColumn: referee_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition match_details = m
+		mode: import
+		source =
+				let
+				  Source = Folder.Files("C:\PowerBIData\world-cup"),
+				    #"C:\PowerBIData\world-cup\_matches_detailed csv" = Source{[#"Folder Path"="C:\PowerBIData\world-cup\",Name="matches_detailed.csv"]}[Content],
+				    #"Imported CSV" = Csv.Document(#"C:\PowerBIData\world-cup\_matches_detailed csv",[Delimiter=",", Columns=23, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Imported CSV", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"match_id", Int64.Type}, {"date", type date}, {"kickoff_time_utc", type time}, {"stage_name", type text}, {"stadium_name", type text}, {"city", type text}, {"country", type text}, {"home_team_name", type text}, {"home_fifa_code", type text}, {"away_team_name", type text}, {"away_fifa_code", type text}, {"home_score", Int64.Type}, {"away_score", Int64.Type}, {"home_penalty_score", Int64.Type}, {"away_penalty_score", Int64.Type}, {"status", type text}, {"result_type", type text}, {"home_xg", type number}, {"away_xg", type number}, {"home_goalkeeper", type text}, {"away_goalkeeper", type text}, {"player_of_the_match_name", type text}, {"referee_name", type text}})
+				in
+				  #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table

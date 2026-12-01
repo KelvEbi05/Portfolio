@@ -1,0 +1,44 @@
+table tournament_stages
+	lineageTag: 97bc4db2-3f23-49fe-9ed0-f538571b9e8c
+
+	column stage_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 9722de6f-f6c2-43ac-8de0-ad289a08f61e
+		summarizeBy: none
+		sourceColumn: stage_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column stage_name
+		dataType: string
+		lineageTag: 2c68faa1-fff7-44a3-9f1b-395ab9fd8fbd
+		summarizeBy: none
+		sourceColumn: stage_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_knockout
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 5f3abae6-dd7a-438e-8c23-11aec83464ee
+		summarizeBy: none
+		sourceColumn: is_knockout
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tournament_stages = m
+		mode: import
+		source =
+				let
+				  Source = Folder.Files("C:\PowerBIData\world-cup"),
+				    #"C:\PowerBIData\world-cup\_tournament_stages csv" = Source{[#"Folder Path"="C:\PowerBIData\world-cup\",Name="tournament_stages.csv"]}[Content],
+				    #"Imported CSV" = Csv.Document(#"C:\PowerBIData\world-cup\_tournament_stages csv",[Delimiter=",", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Imported CSV", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"stage_id", Int64.Type}, {"stage_name", type text}, {"is_knockout", type logical}})
+				in
+				  #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table

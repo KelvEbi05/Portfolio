@@ -1,0 +1,230 @@
+table matches
+	lineageTag: 65679918-0fca-477d-8147-d26f0cab5665
+
+	measure 'Completed matches' = CALCULATE(DISTINCTCOUNT(matches[match_id]), KEEPFILTERS(matches[status] = "Completed"))
+		formatString: #,0
+		displayFolder: World Cup dashboard
+		lineageTag: 7d2e2d07-af5a-4664-992a-77c3fe0776a7
+
+	measure 'Goals scored' = CALCULATE(SUM(matches[home_score]) + SUM(matches[away_score]), KEEPFILTERS(matches[status] = "Completed"))
+		formatString: #,0
+		displayFolder: World Cup dashboard
+		lineageTag: 08b0a0e0-3f10-45c2-993a-17c3c6f67dff
+
+	measure 'Goals per match' = DIVIDE([Goals scored], [Completed matches])
+		formatString: 0.00
+		displayFolder: World Cup dashboard
+		lineageTag: d9246abd-7a87-40d9-96b7-53b669f5a649
+
+	measure 'Expected goals' = CALCULATE(SUM(matches[home_xg]) + SUM(matches[away_xg]), KEEPFILTERS(matches[status] = "Completed"))
+		formatString: 0.0
+		displayFolder: World Cup dashboard
+		lineageTag: a227b95c-d33b-402a-8732-6bf5a6d05a5f
+
+	measure 'Team appearances' = CALCULATE(COUNTROWS(matches), KEEPFILTERS(matches[status] = "Completed"), TREATAS(VALUES(teams[team_id]), matches[home_team_id])) + CALCULATE(COUNTROWS(matches), KEEPFILTERS(matches[status] = "Completed"), TREATAS(VALUES(teams[team_id]), matches[away_team_id]))
+		formatString: #,0
+		displayFolder: World Cup analysis
+		lineageTag: 9606ac57-5458-478a-9b72-0b1dd28a5fe7
+
+	measure 'Goals for' = CALCULATE(SUM(matches[home_score]), KEEPFILTERS(matches[status] = "Completed"), TREATAS(VALUES(teams[team_id]), matches[home_team_id])) + CALCULATE(SUM(matches[away_score]), KEEPFILTERS(matches[status] = "Completed"), TREATAS(VALUES(teams[team_id]), matches[away_team_id]))
+		formatString: #,0
+		displayFolder: World Cup analysis
+		lineageTag: 1881a264-00ab-4c9e-9473-a481e50bd165
+
+	measure 'Goals against' = CALCULATE(SUM(matches[away_score]), KEEPFILTERS(matches[status] = "Completed"), TREATAS(VALUES(teams[team_id]), matches[home_team_id])) + CALCULATE(SUM(matches[home_score]), KEEPFILTERS(matches[status] = "Completed"), TREATAS(VALUES(teams[team_id]), matches[away_team_id]))
+		formatString: #,0
+		displayFolder: World Cup analysis
+		lineageTag: d5973df3-714e-4d32-b5ec-3f177e7d7909
+
+	measure 'Team expected goals' = CALCULATE(SUM(matches[home_xg]), KEEPFILTERS(matches[status] = "Completed"), TREATAS(VALUES(teams[team_id]), matches[home_team_id])) + CALCULATE(SUM(matches[away_xg]), KEEPFILTERS(matches[status] = "Completed"), TREATAS(VALUES(teams[team_id]), matches[away_team_id]))
+		formatString: 0.0
+		displayFolder: World Cup analysis
+		lineageTag: 84c352b2-446f-46ec-b87f-4a34a25d4e6a
+
+	measure 'Goal difference' = [Goals for] - [Goals against]
+		formatString: +0;-0;0
+		displayFolder: World Cup analysis
+		lineageTag: 9186421a-7ec3-4a28-9f68-2b8e9cba0cac
+
+	measure 'Goals per team match' = DIVIDE([Goals for], [Team appearances])
+		formatString: 0.00
+		displayFolder: World Cup analysis
+		lineageTag: 084702fa-bdac-4061-a257-753101f01694
+
+	column match_id
+		dataType: int64
+		formatString: 0
+		lineageTag: c7abd050-f769-4bcc-8d68-bf3b1faaaa8c
+		summarizeBy: none
+		sourceColumn: match_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f40a873c-663f-4568-af6c-bfc9893de3c2
+		summarizeBy: none
+		sourceColumn: date
+
+		variation Variation
+			isDefault
+			relationship: 142eeb31-a732-4a01-bcea-134e36099fe3
+			defaultHierarchy: LocalDateTable_ba074c80-e108-4533-b59d-f842985514c8.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column kickoff_time_utc
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 0d93fdc0-e550-4a2c-b2d3-41780cc1041a
+		summarizeBy: none
+		sourceColumn: kickoff_time_utc
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column stage_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 7c118b95-a87b-4e84-b7ae-07e7fb69fbb5
+		summarizeBy: none
+		sourceColumn: stage_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column venue_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 34a73664-30ff-453e-8eac-c1dc19d0a713
+		summarizeBy: none
+		sourceColumn: venue_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column home_team_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 19f268bf-076f-460e-a716-ef269938a587
+		summarizeBy: sum
+		sourceColumn: home_team_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column away_team_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 2738591e-0868-42a5-a875-e084c939edc2
+		summarizeBy: sum
+		sourceColumn: away_team_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column home_score
+		dataType: int64
+		formatString: 0
+		lineageTag: c6209306-545c-4784-93d7-e6ebaaf2c193
+		summarizeBy: sum
+		sourceColumn: home_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column away_score
+		dataType: int64
+		formatString: 0
+		lineageTag: 1186b2bc-b674-44e1-ac50-2a99323bfaae
+		summarizeBy: sum
+		sourceColumn: away_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column home_penalty_score
+		dataType: int64
+		formatString: 0
+		lineageTag: 0efba99e-a8ae-4417-940a-72713310e083
+		summarizeBy: sum
+		sourceColumn: home_penalty_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column away_penalty_score
+		dataType: int64
+		formatString: 0
+		lineageTag: 37758dbe-78ac-43fe-a59c-373693847067
+		summarizeBy: sum
+		sourceColumn: away_penalty_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: 6b2e5a31-8625-4950-bb5b-ed9723c48909
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column result_type
+		dataType: string
+		lineageTag: 386c3938-1dca-4fc3-91d1-8c8e347bcb13
+		summarizeBy: none
+		sourceColumn: result_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column home_xg
+		dataType: double
+		lineageTag: ab09d806-1abd-4361-abb8-721180a7a1a2
+		summarizeBy: sum
+		sourceColumn: home_xg
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column away_xg
+		dataType: double
+		lineageTag: 240d1b2f-5fab-41b5-a28e-ca4068ca4223
+		summarizeBy: sum
+		sourceColumn: away_xg
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column referee_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 99114f9b-309a-42b5-b8a7-91db52d9386e
+		summarizeBy: none
+		sourceColumn: referee_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column player_of_the_match_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 786e9ff7-6085-481d-8cb5-1bc8731e6157
+		summarizeBy: sum
+		sourceColumn: player_of_the_match_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition matches = m
+		mode: import
+		source =
+				let
+				  Source = Folder.Files("C:\PowerBIData\world-cup"),
+				    #"C:\PowerBIData\world-cup\_matches csv" = Source{[#"Folder Path"="C:\PowerBIData\world-cup\",Name="matches.csv"]}[Content],
+				    #"Imported CSV" = Csv.Document(#"C:\PowerBIData\world-cup\_matches csv",[Delimiter=",", Columns=17, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Imported CSV", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"match_id", Int64.Type}, {"date", type date}, {"kickoff_time_utc", type time}, {"stage_id", Int64.Type}, {"venue_id", Int64.Type}, {"home_team_id", Int64.Type}, {"away_team_id", Int64.Type}, {"home_score", Int64.Type}, {"away_score", Int64.Type}, {"home_penalty_score", Int64.Type}, {"away_penalty_score", Int64.Type}, {"status", type text}, {"result_type", type text}, {"home_xg", type number}, {"away_xg", type number}, {"referee_id", Int64.Type}, {"player_of_the_match_id", Int64.Type}})
+				in
+				  #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table

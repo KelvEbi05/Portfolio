@@ -1,0 +1,8 @@
+# Power BI local state and data
+**/.pbi/
+**/localSettings.json
+**/cache.abf
+**/*.pbix
+**/*.previous
+**/data/
+**/.DS_Store

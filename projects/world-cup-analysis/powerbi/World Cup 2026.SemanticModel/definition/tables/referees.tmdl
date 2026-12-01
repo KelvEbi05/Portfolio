@@ -1,0 +1,53 @@
+table referees
+	lineageTag: 807f3242-d41e-462a-9705-fba25802c9c9
+
+	column referee_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 63e1389a-8db3-496b-b50e-100acdd421f8
+		summarizeBy: none
+		sourceColumn: referee_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column name
+		dataType: string
+		lineageTag: 642e3f5a-754d-47e6-b25f-7d5f943944f4
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		lineageTag: 76648265-a3bc-49ef-894f-f02c8cb9104a
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_cards_per_game
+		dataType: double
+		lineageTag: ad3cf01e-083b-41fa-988a-f8c310dabd14
+		summarizeBy: none
+		sourceColumn: avg_cards_per_game
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition referees = m
+		mode: import
+		source =
+				let
+				  Source = Folder.Files("C:\PowerBIData\world-cup"),
+				    #"C:\PowerBIData\world-cup\_referees csv" = Source{[#"Folder Path"="C:\PowerBIData\world-cup\",Name="referees.csv"]}[Content],
+				    #"Imported CSV" = Csv.Document(#"C:\PowerBIData\world-cup\_referees csv",[Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Imported CSV", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"referee_id", Int64.Type}, {"name", type text}, {"country", type text}, {"avg_cards_per_game", type number}})
+				in
+				  #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table

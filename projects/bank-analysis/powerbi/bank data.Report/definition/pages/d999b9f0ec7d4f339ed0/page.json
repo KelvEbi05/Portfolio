@@ -1,0 +1,81 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "d999b9f0ec7d4f339ed0",
+  "displayName": "Loans",
+  "displayOption": "FitToPage",
+  "height": 960,
+  "width": 1440,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F8F9F8'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "9d627df0dba043c3b44d",
+      "target": "1feb2f3d8ea7445a998d",
+      "type": "NoFilter"
+    },
+    {
+      "source": "9d627df0dba043c3b44d",
+      "target": "fd2c5f17c02b4713ad13",
+      "type": "NoFilter"
+    },
+    {
+      "source": "9d627df0dba043c3b44d",
+      "target": "c300f62da0dd47e98682",
+      "type": "NoFilter"
+    },
+    {
+      "source": "9d627df0dba043c3b44d",
+      "target": "97de73eacc7445228eb0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "9d627df0dba043c3b44d",
+      "target": "066ae34451024a8086e4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "9d627df0dba043c3b44d",
+      "target": "186b3de63eef4766bfc8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "9d627df0dba043c3b44d",
+      "target": "8cb8286047f24d5194a4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "9d627df0dba043c3b44d",
+      "target": "c46ef77e0aa3468f97f5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "9d627df0dba043c3b44d",
+      "target": "1ecc335292be40efa823",
+      "type": "NoFilter"
+    }
+  ]
+}

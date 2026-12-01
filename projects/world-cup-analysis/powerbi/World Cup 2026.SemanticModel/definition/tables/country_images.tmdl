@@ -1,0 +1,63 @@
+table country_images
+	lineageTag: 9c8ffc34-36f7-435b-bb0d-dd6ca137e596
+
+	measure 'Selected country flag' = IF(HASONEVALUE(country_images[team_id]), SELECTEDVALUE(country_images[flag_image_url]))
+		lineageTag: a9534c0f-78ba-49d9-a727-4bf3afceddb8
+		dataCategory: ImageUrl
+
+	measure 'Selected country' = SELECTEDVALUE(country_images[country], "Choose a country")
+		lineageTag: 7f4fb952-f9b7-4b3f-a616-ecbb0352dc5c
+
+	measure 'Country hero image' = IF(HASONEVALUE(country_images[team_id]), SELECTEDVALUE(country_images[flag_image_url]))
+		lineageTag: ccc9ab94-f36b-4330-a502-627bfdc959c9
+		dataCategory: ImageUrl
+
+	column team_id
+		dataType: int64
+		isHidden
+		lineageTag: 69d57cae-b474-4590-aa2c-5309619b0574
+		summarizeBy: none
+		sourceColumn: team_id
+
+	column country
+		dataType: string
+		lineageTag: 48378f9a-af29-46b6-ac21-eb739d305b89
+		summarizeBy: none
+		sourceColumn: country
+
+	column flag
+		dataType: string
+		lineageTag: 1897489e-5b2f-4312-ba12-8ebe2b15ffa8
+		summarizeBy: none
+		sourceColumn: flag
+
+	column flag_image_url
+		dataType: string
+		lineageTag: a930250e-8581-4124-b6db-2d5e8a72d917
+		dataCategory: ImageUrl
+		summarizeBy: none
+		sourceColumn: flag_image_url
+
+	column fifa_code
+		dataType: string
+		lineageTag: 99cc7ab1-014e-4079-9f05-2771381b34f6
+		summarizeBy: none
+		sourceColumn: fifa_code
+
+	column flag_image_display
+		dataType: string
+		lineageTag: 68d6833e-e665-4488-bede-de43bfd91b23
+		dataCategory: ImageUrl
+		summarizeBy: none
+		sourceColumn: flag_image_display
+
+	partition country_images = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\PowerBIData\world-cup\images\country_images.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    EmptyAsNull = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed = Table.TransformColumnTypes(EmptyAsNull, {{"team_id", Int64.Type}, {"country", type text}, {"flag", type text}, {"flag_image_url", type text}, {"fifa_code", type text}})
+				in
+				    Typed

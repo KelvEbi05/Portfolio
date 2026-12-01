@@ -1,0 +1,177 @@
+table transactions
+	lineageTag: e6f6ca88-abb1-4bdb-a69e-d766c326d2e6
+
+	measure 'Transaction Count' = COUNTROWS ( Transactions )
+		formatString: #,0
+		displayFolder: Transactions
+		lineageTag: 1411041a-416a-48d6-9d2e-1922fccaf9df
+
+	measure 'Recorded Transaction Amount' = SUM ( Transactions[amount] )
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: Transactions
+		lineageTag: 486afa12-9220-4fb1-bfda-c59f40c47221
+
+	measure 'Completed Transactions' = CALCULATE ( [Transaction Count], KEEPFILTERS ( Transactions[status] = "Completed" ) )
+		formatString: #,0
+		displayFolder: Transactions
+		lineageTag: d1baaca5-9e47-4573-9c76-0888a3b44e18
+
+	measure 'Failed Transactions' = CALCULATE ( [Transaction Count], KEEPFILTERS ( Transactions[status] = "Failed" ) )
+		formatString: #,0
+		displayFolder: Transactions
+		lineageTag: d3ab1f0b-bb0f-484d-91bb-ace847eb6c5d
+
+	measure 'Pending Transactions' = CALCULATE ( [Transaction Count], KEEPFILTERS ( Transactions[status] = "Pending" ) )
+		formatString: #,0
+		displayFolder: Transactions
+		lineageTag: 3ff4ea28-f19d-468e-918d-d4fe6e54b533
+
+	measure 'Completion Rate' = DIVIDE ( [Completed Transactions], [Transaction Count] )
+		formatString: 0.0%
+		displayFolder: Transactions
+		lineageTag: 49c14c6a-ee98-4785-9607-7c005aa9b33d
+
+	measure 'Failure Rate' = DIVIDE ( [Failed Transactions], [Transaction Count] )
+		formatString: 0.0%
+		displayFolder: Transactions
+		lineageTag: 2b0762d4-deff-4ccc-b109-acc21b062b29
+
+	measure 'Pending Rate' = DIVIDE ( [Pending Transactions], [Transaction Count] )
+		formatString: 0.0%
+		displayFolder: Transactions
+		lineageTag: 44501430-8ca9-44fc-bd40-e74483aa479d
+
+	measure 'Completed Transaction Amount' = CALCULATE ( [Recorded Transaction Amount], KEEPFILTERS ( Transactions[status] = "Completed" ) )
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: Transactions
+		lineageTag: 3ec0da6d-0d31-43a4-b9a4-eebb5d39f0b9
+
+	measure 'Completed Deposits' = CALCULATE ( [Completed Transaction Amount], KEEPFILTERS ( Transactions[transaction_type] = "Deposit" ) )
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: Transactions
+		lineageTag: cec6f364-cbc6-45b3-85b3-85b5724c3cb2
+
+	measure 'Completed Withdrawals' = CALCULATE ( [Completed Transaction Amount], KEEPFILTERS ( Transactions[transaction_type] = "Withdrawal" ) )
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: Transactions
+		lineageTag: 36fb16d5-d7f7-40c1-aeda-8d30848261ce
+
+	measure 'Completed Bill Payments' = CALCULATE ( [Completed Transaction Amount], KEEPFILTERS ( Transactions[transaction_type] = "Bill Payment" ) )
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: Transactions
+		lineageTag: 7dc523cc-813f-4cb5-baa8-11c401dad8f9
+
+	measure 'Completed Transfers' = CALCULATE ( [Completed Transaction Amount], KEEPFILTERS ( Transactions[transaction_type] = "Transfer" ) )
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: Transactions
+		lineageTag: 3fa3b519-c815-4303-91cc-065e3f52e2ba
+
+	measure 'Identified Outflows' = IF ( NOT ISBLANK ( [Completed Withdrawals] ) || NOT ISBLANK ( [Completed Bill Payments] ), [Completed Withdrawals] + [Completed Bill Payments] )
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: Transactions
+		lineageTag: 4adc991b-80f7-4a01-bc5a-e0ccffbd2b68
+
+	measure 'Outflows Below Zero' = - [Identified Outflows]
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: Transactions
+		lineageTag: 03850097-614a-4415-bb83-a0458967f7bd
+
+	measure 'Identified Net Flow' = IF ( NOT ISBLANK ( [Completed Deposits] ) || NOT ISBLANK ( [Identified Outflows] ), [Completed Deposits] - [Identified Outflows] )
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: Transactions
+		lineageTag: 6ea5784e-39c9-4ab1-82d3-b1af806dc6e9
+
+	measure 'Average Completed Amount' = DIVIDE ( [Completed Transaction Amount], [Completed Transactions] )
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: Transactions
+		lineageTag: 9155015b-436d-4598-a8c5-517877e7cf02
+
+	measure 'Customers with Completed Transactions' = CALCULATE ( DISTINCTCOUNT ( Transactions[customer_id] ), KEEPFILTERS ( Transactions[status] = "Completed" ) )
+		formatString: #,0
+		displayFolder: Transactions
+		lineageTag: 31168b29-074f-4300-960c-ac6765a2bc7a
+
+	measure 'Completed Outflow by Type' = CALCULATE ( [Completed Transaction Amount], KEEPFILTERS ( Transactions[transaction_type] IN { "Withdrawal", "Bill Payment" } ) )
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: Transactions
+		lineageTag: 2d2ecba9-8c78-41c8-9537-5c2d1e3254e0
+
+	measure 'Transaction Status Color' = SWITCH ( SELECTEDVALUE ( Transactions[status] ), "Completed", "#235746", "Pending", "#805500", "Failed", "#9B3836", "#253D36" )
+		displayFolder: Transactions
+		lineageTag: ef3d7169-6e92-4243-8de8-95313a019869
+
+	column transaction_id
+		dataType: string
+		lineageTag: 7a353b1a-0eef-4c77-8530-908894a0063e
+		summarizeBy: none
+		sourceColumn: transaction_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 662984a1-0826-4552-9e40-c84b1a31c66f
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column account_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 2b679aba-03a6-4d1e-b0ce-e8ce0bebeb84
+		summarizeBy: none
+		sourceColumn: account_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column transaction_type
+		dataType: string
+		lineageTag: ac2b0077-98f5-44cc-8311-a8698af0ec8d
+		summarizeBy: none
+		sourceColumn: transaction_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount
+		dataType: decimal
+		lineageTag: d0c2bf10-67af-4978-bd13-79e27c7a96c6
+		summarizeBy: sum
+		sourceColumn: amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column transaction_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 04a28df5-b930-424a-a6f3-1c75151b780e
+		summarizeBy: none
+		sourceColumn: transaction_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column status
+		dataType: string
+		lineageTag: b5ed06f2-a7a1-4c5f-84d1-f6c9a4d39521
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition transactions = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\PowerBIData\bank\transactions.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Selected = Table.SelectColumns(Headers, {"transaction_id", "customer_id", "account_id", "transaction_type", "amount", "transaction_date", "status"}),
+				    Typed = Table.TransformColumnTypes(Selected, {{"transaction_id", type text}, {"customer_id", Int64.Type}, {"account_id", Int64.Type}, {"transaction_type", type text}, {"amount", Currency.Type}, {"transaction_date", type date}, {"status", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,85 @@
+table player_images
+	lineageTag: 9d82051c-993b-41bc-87f4-2bf5c08dc661
+
+	measure 'Selected player image' = IF(HASONEVALUE(player_images[player_id]), SELECTEDVALUE(player_images[player_image_url]))
+		lineageTag: 271f133f-19d3-46fb-90bc-9ac5bf52f09a
+		dataCategory: ImageUrl
+
+	measure 'Selected player' = SELECTEDVALUE(player_images[player_name], "Choose a player")
+		lineageTag: 2221a09d-ad32-49c9-824d-b9133eea27bb
+
+	measure 'Player image status' = IF(NOT HASONEVALUE(player_images[player_id]), "Select a player to display a portrait", IF(ISBLANK([Selected player image]), "Portrait awaiting verification", SELECTEDVALUE(player_images[position]) & " | " & SELECTEDVALUE(player_images[country])))
+		lineageTag: fa18dcd9-bb1d-4869-8d43-51c83f68c3a8
+
+	measure 'Player hero image' = IF(HASONEVALUE(player_images[player_id]), SELECTEDVALUE(player_images[player_image_url]))
+		lineageTag: 82eae1e8-1101-4bd5-83d5-08468325f8ac
+		dataCategory: ImageUrl
+
+	column player_id
+		dataType: int64
+		isHidden
+		lineageTag: 3fcbd554-6076-45c9-884d-b8a5f74d7ad7
+		summarizeBy: none
+		sourceColumn: player_id
+
+	column player_name
+		dataType: string
+		lineageTag: 3b078257-015e-4843-b11b-e01cd635ddc6
+		summarizeBy: none
+		sourceColumn: player_name
+
+	column team_id
+		dataType: int64
+		isHidden
+		lineageTag: e000a89c-d211-4efd-9104-f0a9788a092e
+		summarizeBy: none
+		sourceColumn: team_id
+
+	column country
+		dataType: string
+		lineageTag: 8032f66b-ee48-44ba-8ba1-8b5427002394
+		summarizeBy: none
+		sourceColumn: country
+
+	column position
+		dataType: string
+		lineageTag: 23515ef4-ba4d-4868-9095-bf545d66e24f
+		summarizeBy: none
+		sourceColumn: position
+
+	column player_image_url
+		dataType: string
+		lineageTag: 3d655ff3-c5f4-43c3-a736-2f45b51c6117
+		dataCategory: ImageUrl
+		summarizeBy: none
+		sourceColumn: player_image_url
+
+	column image_source_url
+		dataType: string
+		lineageTag: f9794525-3bcb-44bd-9f3f-84f10ba0c936
+		summarizeBy: none
+		sourceColumn: image_source_url
+
+	column image_status
+		dataType: string
+		lineageTag: 2b23a473-7ebd-4288-987b-89687e47c3fc
+		summarizeBy: none
+		sourceColumn: image_status
+
+	column player_image_display
+		dataType: string
+		lineageTag: 939f2df6-275a-45ab-b625-17596f1fe8aa
+		dataCategory: ImageUrl
+		summarizeBy: none
+		sourceColumn: player_image_display
+
+	partition player_images = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\PowerBIData\world-cup\images\player_images.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    EmptyAsNull = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed = Table.TransformColumnTypes(EmptyAsNull, {{"player_id", Int64.Type}, {"player_name", type text}, {"team_id", Int64.Type}, {"country", type text}, {"position", type text}, {"player_image_url", type text}, {"image_source_url", type text}, {"image_status", type text}})
+				in
+				    Typed

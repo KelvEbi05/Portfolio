@@ -1,0 +1,190 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.3.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY26SU07",
+      "reportVersionAtImport": {
+        "visual": "2.11.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "Coinest Banking.json",
+      "reportVersionAtImport": {
+        "visual": "2.11.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          },
+          "visible": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY26SU07",
+          "path": "BaseThemes/CY26SU07.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "Coinest Banking.json",
+          "path": "Coinest Banking.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "lucide-layout-dashboard-e8b5a31b351d.svg",
+          "path": "lucide-layout-dashboard-e8b5a31b351d.svg",
+          "type": "Image"
+        },
+        {
+          "name": "lucide-wallet-26b84067f769.svg",
+          "path": "lucide-wallet-26b84067f769.svg",
+          "type": "Image"
+        },
+        {
+          "name": "lucide-circle-check-e8df980d1881.svg",
+          "path": "lucide-circle-check-e8df980d1881.svg",
+          "type": "Image"
+        },
+        {
+          "name": "lucide-badge-check-f0b370abe00c.svg",
+          "path": "lucide-badge-check-f0b370abe00c.svg",
+          "type": "Image"
+        },
+        {
+          "name": "lucide-chart-no-axes-combined-efab7b99a5e2.svg",
+          "path": "lucide-chart-no-axes-combined-efab7b99a5e2.svg",
+          "type": "Image"
+        },
+        {
+          "name": "lucide-landmark-2ac7605bbed4.svg",
+          "path": "lucide-landmark-2ac7605bbed4.svg",
+          "type": "Image"
+        },
+        {
+          "name": "lucide-landmark-517544ca94ac.svg",
+          "path": "lucide-landmark-517544ca94ac.svg",
+          "type": "Image"
+        },
+        {
+          "name": "lucide-wallet-63333f7e6e0b.svg",
+          "path": "lucide-wallet-63333f7e6e0b.svg",
+          "type": "Image"
+        },
+        {
+          "name": "lucide-shield-alert-d0a1ae103397.svg",
+          "path": "lucide-shield-alert-d0a1ae103397.svg",
+          "type": "Image"
+        },
+        {
+          "name": "lucide-arrow-left-right-bea0939e1468.svg",
+          "path": "lucide-arrow-left-right-bea0939e1468.svg",
+          "type": "Image"
+        },
+        {
+          "name": "lucide-receipt-text-b0ca6a1f16a4.svg",
+          "path": "lucide-receipt-text-b0ca6a1f16a4.svg",
+          "type": "Image"
+        },
+        {
+          "name": "lucide-circle-x-6dfa48156dd0.svg",
+          "path": "lucide-circle-x-6dfa48156dd0.svg",
+          "type": "Image"
+        },
+        {
+          "name": "lucide-clock-bdd2f60e4f52.svg",
+          "path": "lucide-clock-bdd2f60e4f52.svg",
+          "type": "Image"
+        },
+        {
+          "name": "lucide-hand-coins-7d02c764de0a.svg",
+          "path": "lucide-hand-coins-7d02c764de0a.svg",
+          "type": "Image"
+        },
+        {
+          "name": "lucide-hand-coins-5b438fc2c1b3.svg",
+          "path": "lucide-hand-coins-5b438fc2c1b3.svg",
+          "type": "Image"
+        },
+        {
+          "name": "lucide-files-3723f4c72f0d.svg",
+          "path": "lucide-files-3723f4c72f0d.svg",
+          "type": "Image"
+        },
+        {
+          "name": "lucide-banknote-f85906b5ed8f.svg",
+          "path": "lucide-banknote-f85906b5ed8f.svg",
+          "type": "Image"
+        },
+        {
+          "name": "lucide-users-round-399edba71f26.svg",
+          "path": "lucide-users-round-399edba71f26.svg",
+          "type": "Image"
+        },
+        {
+          "name": "lucide-piggy-bank-3e8d35c0ead1.svg",
+          "path": "lucide-piggy-bank-3e8d35c0ead1.svg",
+          "type": "Image"
+        },
+        {
+          "name": "lucide-credit-card-1ae871be200d.svg",
+          "path": "lucide-credit-card-1ae871be200d.svg",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true
+  }
+}

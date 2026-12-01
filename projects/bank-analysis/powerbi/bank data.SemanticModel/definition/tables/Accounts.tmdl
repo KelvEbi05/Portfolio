@@ -1,0 +1,105 @@
+table Accounts
+	lineageTag: e392c3b9-40bf-4739-9a65-ecc21e0c325e
+
+	measure 'Account Count' = COUNTROWS ( Accounts )
+		formatString: #,0
+		displayFolder: Accounts and customers
+		lineageTag: 7b629134-5e4b-470b-8503-4984fb058e2f
+
+	measure 'Account Balance' = SUM ( Accounts[balance] )
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: Accounts and customers
+		lineageTag: a712305f-ae41-458b-807f-b48604c989ad
+
+	measure 'Average Account Balance' = DIVIDE ( [Account Balance], [Account Count] )
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: Accounts and customers
+		lineageTag: e1416012-73fe-4a4d-96bd-7d6e139d7ad7
+
+	measure 'Current and Savings Balance' = CALCULATE ( [Account Balance], KEEPFILTERS ( Accounts[account_type] IN { "Current", "Savings" } ) )
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: Accounts and customers
+		lineageTag: feb010f7-acef-467e-abd5-49a608ea67bc
+
+	measure 'Account Holders' = DISTINCTCOUNT ( Accounts[customer_id] )
+		formatString: #,0
+		displayFolder: Accounts and customers
+		lineageTag: 2f05e564-1245-4b5f-aa3e-ec4756a6f5cd
+
+	measure 'Accounts per Holder' = DIVIDE ( [Account Count], [Account Holders] )
+		formatString: 0.00
+		displayFolder: Accounts and customers
+		lineageTag: 8b992b11-f297-44b6-914a-c083bc55f9d7
+
+	measure 'Negative Balance Accounts' = CALCULATE ( [Account Count], KEEPFILTERS ( Accounts[balance] < 0 ) )
+		formatString: #,0
+		displayFolder: Accounts and customers
+		lineageTag: 1d7c78c1-1b04-460d-a014-1cf38815c4db
+
+	measure 'Negative Balance Share' = DIVIDE ( [Negative Balance Accounts], [Account Count] )
+		formatString: 0.0%
+		displayFolder: Accounts and customers
+		lineageTag: ea7facbd-4294-47c6-8867-fae266e817d9
+
+	measure 'Negative Balance Amount' = CALCULATE ( [Account Balance], KEEPFILTERS ( Accounts[balance] < 0 ) )
+		formatString: #,0.00;(#,0.00);0.00
+		displayFolder: Accounts and customers
+		lineageTag: 5edf057c-76ae-436c-9f73-8061eacf49c4
+
+	column account_id
+		dataType: int64
+		formatString: 0
+		lineageTag: bd39aec5-7714-416f-acdb-c3b6bf0b0f54
+		summarizeBy: none
+		sourceColumn: account_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: int64
+		formatString: 0
+		lineageTag: eb0d71a2-f9d6-4fe3-84dd-a1e72414e2b2
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column branch_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 8ffe640d-63df-4330-b23e-5dec32aa20c2
+		summarizeBy: none
+		sourceColumn: branch_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column account_type
+		dataType: string
+		lineageTag: d711f825-2f47-43d1-81d8-baf224d1bb0e
+		summarizeBy: none
+		sourceColumn: account_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column balance
+		dataType: decimal
+		lineageTag: 1d89c4be-2e2d-4f6c-9d0f-4b49eae49f8b
+		summarizeBy: sum
+		sourceColumn: balance
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Accounts = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\PowerBIData\bank\accounts.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Selected = Table.SelectColumns(Headers, {"account_id", "customer_id", "branch_id", "account_type", "balance"}),
+				    Typed = Table.TransformColumnTypes(Selected, {{"account_id", Int64.Type}, {"customer_id", Int64.Type}, {"branch_id", Int64.Type}, {"account_type", type text}, {"balance", Currency.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
