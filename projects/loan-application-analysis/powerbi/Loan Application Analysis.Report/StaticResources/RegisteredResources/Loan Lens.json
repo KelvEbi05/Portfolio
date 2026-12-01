@@ -1,0 +1,31 @@
+{
+  "name": "Loan Lens - Quixotic",
+  "dataColors": [
+    "#118757",
+    "#9AC5AF",
+    "#DCEEE3",
+    "#879D91",
+    "#D9B978",
+    "#C2CBC5"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#173B2E",
+  "tableAccent": "#118757",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 13,
+      "color": "#173B2E"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 11,
+      "color": "#68756F"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 36,
+      "color": "#173B2E"
+    }
+  }
+}

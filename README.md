@@ -26,6 +26,14 @@ I offer comprehensive training programs in data analysis, visualization, and dat
 
 *A glimpse of some of the projects I've been working on.*
 
+### Loan Application Analysis in Power BI
+
+![Loan Application Analysis dashboard overview](projects/loan-application-analysis/images/overview.png)
+
+I cleaned and explored 981 loan applications, then built a five-page Power BI report covering applicant profiles, recorded approval outcomes, income and loan amounts, and data quality. Python preparation, 24 DAX measures and interactive slicers keep the labelled and unlabelled samples distinct.
+
+[Explore the loan analysis case study, screenshots, project files and DAX](projects/loan-application-analysis/README.md)
+
 ### Bank Analysis in Power BI
 
 ![Bank Analysis overview dashboard](projects/bank-analysis/images/overview.png)

@@ -1,0 +1,37 @@
+Field,Type,Description
+Loan_ID,string,"Unique application identifier, not a confirmed unique person"
+Gender,string,Prepared categorical or quality field; see cleaning policy
+Married,string,Prepared categorical or quality field; see cleaning policy
+Dependents,string,"Original 0 / 1 / 2 / 3+ / Unknown, preserving open-ended 3+"
+Education,string,Prepared categorical or quality field; see cleaning policy
+Self_Employed,string,Prepared categorical or quality field; see cleaning policy
+ApplicantIncome,int64,Original observed numeric field; missing remains null
+CoapplicantIncome,float64,Original observed numeric field; missing remains null
+LoanAmount,float64,Original observed numeric field; missing remains null
+Loan_Amount_Term,float64,Recorded term; assumed month interpretation must be confirmed
+Credit_History,float64,Original numeric 0/1 code; null remains null; code business meaning requires confirmation
+Property_Area,string,Prepared categorical or quality field; see cleaning policy
+Loan_Status,object,Original Y/N label for Train; blank for Test
+Dataset,str,Train has observed outcomes; Test has no outcome labels
+Missing_Field_Count,int64,Prepared categorical or quality field; see cleaning policy
+Has_Missing_Data,str,Prepared categorical or quality field; see cleaning policy
+Gender_Missing,int64,1 when source field was missing; 0 otherwise
+Married_Missing,int64,1 when source field was missing; 0 otherwise
+Dependents_Missing,int64,1 when source field was missing; 0 otherwise
+Education_Missing,int64,1 when source field was missing; 0 otherwise
+Self_Employed_Missing,int64,1 when source field was missing; 0 otherwise
+Property_Area_Missing,int64,1 when source field was missing; 0 otherwise
+ApplicantIncome_Missing,int64,1 when source field was missing; 0 otherwise
+CoapplicantIncome_Missing,int64,1 when source field was missing; 0 otherwise
+LoanAmount_Missing,int64,1 when source field was missing; 0 otherwise
+Loan_Amount_Term_Missing,int64,1 when source field was missing; 0 otherwise
+Credit_History_Missing,int64,1 when source field was missing; 0 otherwise
+Outcome,str,Approved / Not approved / Unlabelled; test is never treated as rejected or pending
+Credit_History_Label,str,Recorded 1 / Recorded 0 / Unknown
+TotalIncome,float64,ApplicantIncome plus CoapplicantIncome in source income units
+Coapplicant_Present,str,Prepared categorical or quality field; see cleaning policy
+Income_Band,string,"Fixed total-income bands; upper bounds 3000, 6000, 10000 source units"
+Loan_Band,string,"Observed loan amount bands; upper bounds 100, 150, 200 source units; missing is Unknown"
+Outlier_Field_Count,int64,Prepared categorical or quality field; see cleaning policy
+Outlier_Flag,str,"Review if applicant income, coapplicant income or loan amount falls beyond training-derived 1.5 IQR fences; terms excluded because training term IQR is zero; no values removed"
+Completeness,str,Prepared categorical or quality field; see cleaning policy

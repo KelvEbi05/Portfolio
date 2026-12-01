@@ -1,0 +1,326 @@
+table Applications
+	lineageTag: 2a3e3031-ddf2-45cb-8f39-6fde780d9f69
+
+	measure Applications = COUNTROWS ( Applications )
+		formatString: #,0
+		lineageTag: afc49af7-da06-4b3f-a871-47cbfe2e3873
+
+	measure 'Labelled Applications' = CALCULATE ( [Applications], KEEPFILTERS ( Applications[Dataset] = "Train" ) )
+		formatString: #,0
+		lineageTag: 929a86ab-e080-47cb-8418-31b093ea5830
+
+	measure 'Unlabelled Applications' = CALCULATE ( [Applications], KEEPFILTERS ( Applications[Dataset] = "Test" ) )
+		formatString: #,0
+		lineageTag: adae793b-9059-420c-88cf-14fd6eb84de2
+
+	measure 'Approved Applications' = CALCULATE ( [Labelled Applications], REMOVEFILTERS ( Applications[Outcome], Applications[Loan_Status] ), Applications[Outcome] = "Approved" )
+		formatString: #,0
+		lineageTag: c3145cf2-b626-46eb-b082-3999b67ff9a0
+
+	measure 'Not Approved Applications' = CALCULATE ( [Labelled Applications], REMOVEFILTERS ( Applications[Outcome], Applications[Loan_Status] ), Applications[Outcome] = "Not approved" )
+		formatString: #,0
+		lineageTag: dbb5db68-286f-410d-a9ce-615c81fed0f4
+
+	measure 'Approval Rate' = DIVIDE ( [Approved Applications], CALCULATE ( [Labelled Applications], REMOVEFILTERS ( Applications[Outcome], Applications[Loan_Status] ) ) )
+		formatString: 0.0%
+		lineageTag: 5164e466-6e93-4220-b56c-ac04126a5812
+
+	measure 'Observed Loan Amounts' = COUNT ( Applications[LoanAmount] )
+		formatString: #,0
+		lineageTag: c7751dab-22c0-4953-82d3-f6e8201393b8
+
+	measure 'Missing Loan Amounts' = SUM ( Applications[LoanAmount_Missing] )
+		formatString: #,0
+		lineageTag: 3d5402e6-0c3f-47b5-89ae-2da8037a76df
+
+	measure 'Median Loan Amount' = MEDIAN ( Applications[LoanAmount] )
+		formatString: #,0.00
+		lineageTag: 78fb2dfd-a386-463c-8c7b-c78d0ae8f224
+
+	measure 'Average Loan Amount' = AVERAGE ( Applications[LoanAmount] )
+		formatString: #,0.00
+		lineageTag: c20c823f-74a4-42f0-b3b0-5c538c09866b
+
+	measure 'Recorded Loan Amount' = SUM ( Applications[LoanAmount] )
+		formatString: #,0.00
+		lineageTag: 7a1b1516-4f12-4958-b615-b3083ff4cd69
+
+	measure 'Median Total Income' = MEDIAN ( Applications[TotalIncome] )
+		formatString: #,0.00
+		lineageTag: 23e594ac-dcfb-4d77-86b9-48dc7804eda5
+
+	measure 'Average Total Income' = AVERAGE ( Applications[TotalIncome] )
+		formatString: #,0.00
+		lineageTag: 6739edaf-836c-4807-8eea-be3cfd81bb1f
+
+	measure 'Median Applicant Income' = MEDIAN ( Applications[ApplicantIncome] )
+		formatString: #,0.00
+		lineageTag: 18de3c77-6516-4f45-ae9f-b1a0248124b8
+
+	measure 'Missing Credit History' = SUM ( Applications[Credit_History_Missing] )
+		formatString: #,0
+		lineageTag: 84ed2bb3-7a30-436e-b0e1-d067e0197dc3
+
+	measure 'Missing Credit History Rate' = DIVIDE ( [Missing Credit History], [Applications] )
+		formatString: 0.0%
+		lineageTag: 2d54d6dd-a991-4d84-884b-362f40cd852a
+
+	measure 'Incomplete Applications' = CALCULATE ( [Applications], KEEPFILTERS ( Applications[Has_Missing_Data] = "Yes" ) )
+		formatString: #,0
+		lineageTag: c2c8d99e-1bfb-447a-a7f2-90cbc22940d7
+
+	measure 'Incomplete Application Rate' = DIVIDE ( [Incomplete Applications], [Applications] )
+		formatString: 0.0%
+		lineageTag: 0df884f2-d5f1-4689-8042-b111d5e04e71
+
+	measure 'Complete Applications' = CALCULATE ( [Applications], KEEPFILTERS ( Applications[Has_Missing_Data] = "No" ) )
+		formatString: #,0
+		lineageTag: f585dc5a-717e-42c5-bc7d-c5240acd789f
+
+	measure 'IQR Review Applications' = CALCULATE ( [Applications], KEEPFILTERS ( Applications[Outlier_Flag] = "Review" ) )
+		formatString: #,0
+		lineageTag: 7d72b890-b9f5-4dae-869b-a4951c9f2b24
+
+	measure 'Missing Feature Cells' = SUM ( Applications[Missing_Field_Count] )
+		formatString: #,0
+		lineageTag: 60c67470-1937-4268-908f-ada0244582d6
+
+	measure 'Observed Loan Coverage' = DIVIDE ( [Observed Loan Amounts], [Applications] )
+		formatString: 0.0%
+		lineageTag: 35af7ca5-8ea0-47a7-b0c0-ece74d3bc229
+
+	measure 'Missing Values' = SWITCH ( SELECTEDVALUE ( DataQualityField[Field] ), "Gender", SUM ( Applications[Gender_Missing] ), "Married", SUM ( Applications[Married_Missing] ), "Dependents", SUM ( Applications[Dependents_Missing] ), "Education", SUM ( Applications[Education_Missing] ), "Self_Employed", SUM ( Applications[Self_Employed_Missing] ), "ApplicantIncome", SUM ( Applications[ApplicantIncome_Missing] ), "CoapplicantIncome", SUM ( Applications[CoapplicantIncome_Missing] ), "LoanAmount", SUM ( Applications[LoanAmount_Missing] ), "Loan_Amount_Term", SUM ( Applications[Loan_Amount_Term_Missing] ), "Credit_History", SUM ( Applications[Credit_History_Missing] ), "Property_Area", SUM ( Applications[Property_Area_Missing] ) )
+		formatString: #,0
+		lineageTag: 4b787cce-b6c7-441a-b9d8-f8bc1031136f
+
+	measure 'Missing Value Rate' = DIVIDE ( [Missing Values], [Applications] )
+		formatString: 0.0%
+		lineageTag: 79bfea94-2755-4778-be4f-276070529454
+
+	column Loan_ID
+		dataType: string
+		lineageTag: c1750c36-945a-4402-82ed-e16f3f834fcf
+		summarizeBy: none
+		sourceColumn: Loan_ID
+
+	column Gender
+		dataType: string
+		lineageTag: 448e3150-5e51-4bd6-ae00-c12fdc0aaaab
+		summarizeBy: none
+		sourceColumn: Gender
+
+	column Married
+		dataType: string
+		lineageTag: d5acafb3-98f9-4b90-83c8-24bfefccb9b6
+		summarizeBy: none
+		sourceColumn: Married
+
+	column Dependents
+		dataType: string
+		lineageTag: fdb2ddaa-0998-4daf-8f51-6d596b9c6a7a
+		summarizeBy: none
+		sourceColumn: Dependents
+
+	column Education
+		dataType: string
+		lineageTag: 77adcc29-12a9-45b9-b86a-be195d31639e
+		summarizeBy: none
+		sourceColumn: Education
+
+	column Self_Employed
+		dataType: string
+		lineageTag: 859e694a-8690-4989-b08d-a6114a01880f
+		summarizeBy: none
+		sourceColumn: Self_Employed
+
+	column ApplicantIncome
+		dataType: int64
+		lineageTag: c95af903-dca2-49e7-a567-2484be96fdec
+		summarizeBy: none
+		sourceColumn: ApplicantIncome
+
+	column CoapplicantIncome
+		dataType: double
+		lineageTag: 1e8d5f69-4949-46a2-8148-7b019b9ba679
+		summarizeBy: none
+		sourceColumn: CoapplicantIncome
+
+	column LoanAmount
+		dataType: double
+		lineageTag: a7db40a8-54c6-4675-9e08-be51a2f74f4e
+		summarizeBy: none
+		sourceColumn: LoanAmount
+
+	column Loan_Amount_Term
+		dataType: double
+		lineageTag: 46af576a-4d90-4c7f-8ba1-ae2cb82d6a6a
+		summarizeBy: none
+		sourceColumn: Loan_Amount_Term
+
+	column Credit_History
+		dataType: double
+		lineageTag: 2864fb34-43c4-44f5-9e2e-33131dffb9f9
+		summarizeBy: none
+		sourceColumn: Credit_History
+
+	column Property_Area
+		dataType: string
+		lineageTag: b33a20b3-0e6c-421d-94b1-9b66b7926403
+		summarizeBy: none
+		sourceColumn: Property_Area
+
+	column Loan_Status
+		dataType: string
+		lineageTag: 96e3846c-72e5-4dbc-b8ec-ecddc670d848
+		summarizeBy: none
+		sourceColumn: Loan_Status
+
+	column Dataset
+		dataType: string
+		lineageTag: ca9bd58c-df55-4bd4-a629-d613319a6034
+		summarizeBy: none
+		sourceColumn: Dataset
+
+	column Missing_Field_Count
+		dataType: int64
+		lineageTag: 9eefb610-fc89-44ea-826a-0bf35c8a62cf
+		summarizeBy: none
+		sourceColumn: Missing_Field_Count
+
+	column Has_Missing_Data
+		dataType: string
+		lineageTag: 72f27cc6-787e-43e5-a443-5c62a2880827
+		summarizeBy: none
+		sourceColumn: Has_Missing_Data
+
+	column Gender_Missing
+		dataType: int64
+		lineageTag: 1403ba41-0b74-4257-9b85-f49a66950db3
+		summarizeBy: none
+		sourceColumn: Gender_Missing
+
+	column Married_Missing
+		dataType: int64
+		lineageTag: a010673c-3771-4371-a970-a9e8bb1029e7
+		summarizeBy: none
+		sourceColumn: Married_Missing
+
+	column Dependents_Missing
+		dataType: int64
+		lineageTag: 85bc36b5-cc5b-4587-b644-8ef7beaaea5d
+		summarizeBy: none
+		sourceColumn: Dependents_Missing
+
+	column Education_Missing
+		dataType: int64
+		lineageTag: 897a5faf-28b0-45cd-9200-cb6457da97c1
+		summarizeBy: none
+		sourceColumn: Education_Missing
+
+	column Self_Employed_Missing
+		dataType: int64
+		lineageTag: 4e3e574a-09c8-4cc8-81b8-9178497c82a9
+		summarizeBy: none
+		sourceColumn: Self_Employed_Missing
+
+	column Property_Area_Missing
+		dataType: int64
+		lineageTag: 50cba7ca-7daa-4b77-9247-ebf9fe96da38
+		summarizeBy: none
+		sourceColumn: Property_Area_Missing
+
+	column ApplicantIncome_Missing
+		dataType: int64
+		lineageTag: 4657c33f-c95b-4b57-9729-fe0f8b28207f
+		summarizeBy: none
+		sourceColumn: ApplicantIncome_Missing
+
+	column CoapplicantIncome_Missing
+		dataType: int64
+		lineageTag: a3d81bdc-4fde-4137-ab02-404521f8ac17
+		summarizeBy: none
+		sourceColumn: CoapplicantIncome_Missing
+
+	column LoanAmount_Missing
+		dataType: int64
+		lineageTag: 15fd2665-2c9a-4879-a2fc-25f459926679
+		summarizeBy: none
+		sourceColumn: LoanAmount_Missing
+
+	column Loan_Amount_Term_Missing
+		dataType: int64
+		lineageTag: 9be8b16c-89bf-4ed3-b557-d259acd6d95b
+		summarizeBy: none
+		sourceColumn: Loan_Amount_Term_Missing
+
+	column Credit_History_Missing
+		dataType: int64
+		lineageTag: 52ff3d52-0cb9-4e80-a4dc-c173dcb53f44
+		summarizeBy: none
+		sourceColumn: Credit_History_Missing
+
+	column Outcome
+		dataType: string
+		lineageTag: c7e2ac64-562a-465f-9452-6972659041d1
+		summarizeBy: none
+		sourceColumn: Outcome
+
+	column Credit_History_Label
+		dataType: string
+		lineageTag: 2a177b04-64e5-4fb2-a1fc-5f65333c1211
+		summarizeBy: none
+		sourceColumn: Credit_History_Label
+
+	column TotalIncome
+		dataType: double
+		lineageTag: 383018a8-875a-487d-9206-15602d98dc14
+		summarizeBy: none
+		sourceColumn: TotalIncome
+
+	column Coapplicant_Present
+		dataType: string
+		lineageTag: ae9cbab8-6e9e-4de2-b41a-5dc8081a4760
+		summarizeBy: none
+		sourceColumn: Coapplicant_Present
+
+	column Income_Band
+		dataType: string
+		lineageTag: 5b4684f5-5e71-4b64-80a8-b2f044788b6a
+		summarizeBy: none
+		sourceColumn: Income_Band
+
+	column Loan_Band
+		dataType: string
+		lineageTag: 0c7102f5-3ca0-490a-af2c-d2333e12c5a2
+		summarizeBy: none
+		sourceColumn: Loan_Band
+
+	column Outlier_Field_Count
+		dataType: int64
+		lineageTag: 94ed5288-c276-44f8-bdd9-1fe1c30b010c
+		summarizeBy: none
+		sourceColumn: Outlier_Field_Count
+
+	column Outlier_Flag
+		dataType: string
+		lineageTag: b7c9a7eb-0ae0-49d1-94aa-77b9dfd18100
+		summarizeBy: none
+		sourceColumn: Outlier_Flag
+
+	column Completeness
+		dataType: string
+		lineageTag: 9dad2023-6604-48fa-8a9f-cd5abde8c33a
+		summarizeBy: none
+		sourceColumn: Completeness
+
+	partition Applications = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\PowerBIData\loan-applications\data\applications_clean.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Loan_ID", type text}, {"Gender", type text}, {"Married", type text}, {"Dependents", type text}, {"Education", type text}, {"Self_Employed", type text}, {"ApplicantIncome", Int64.Type}, {"CoapplicantIncome", type number}, {"LoanAmount", type number}, {"Loan_Amount_Term", type number}, {"Credit_History", type number}, {"Property_Area", type text}, {"Loan_Status", type text}, {"Dataset", type text}, {"Missing_Field_Count", Int64.Type}, {"Has_Missing_Data", type text}, {"Gender_Missing", Int64.Type}, {"Married_Missing", Int64.Type}, {"Dependents_Missing", Int64.Type}, {"Education_Missing", Int64.Type}, {"Self_Employed_Missing", Int64.Type}, {"Property_Area_Missing", Int64.Type}, {"ApplicantIncome_Missing", Int64.Type}, {"CoapplicantIncome_Missing", Int64.Type}, {"LoanAmount_Missing", Int64.Type}, {"Loan_Amount_Term_Missing", Int64.Type}, {"Credit_History_Missing", Int64.Type}, {"Outcome", type text}, {"Credit_History_Label", type text}, {"TotalIncome", type number}, {"Coapplicant_Present", type text}, {"Income_Band", type text}, {"Loan_Band", type text}, {"Outlier_Field_Count", Int64.Type}, {"Outlier_Flag", type text}, {"Completeness", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,23 @@
+Dataset,Field,Rows,Missing_Count,Missing_Pct,Treatment
+Train,Gender,614,13,2.12,Unknown category
+Train,Married,614,3,0.49,Unknown category
+Train,Dependents,614,15,2.44,Unknown category
+Train,Education,614,0,0.0,Unknown category
+Train,Self_Employed,614,32,5.21,Unknown category
+Train,Property_Area,614,0,0.0,Unknown category
+Train,ApplicantIncome,614,0,0.0,Retained null; observed-only summaries
+Train,CoapplicantIncome,614,0,0.0,Retained null; observed-only summaries
+Train,LoanAmount,614,22,3.58,Retained null; observed-only summaries
+Train,Loan_Amount_Term,614,14,2.28,Retained null; observed-only summaries
+Train,Credit_History,614,50,8.14,Retained null; observed-only summaries
+Test,Gender,367,11,3.0,Unknown category
+Test,Married,367,0,0.0,Unknown category
+Test,Dependents,367,10,2.72,Unknown category
+Test,Education,367,0,0.0,Unknown category
+Test,Self_Employed,367,23,6.27,Unknown category
+Test,Property_Area,367,0,0.0,Unknown category
+Test,ApplicantIncome,367,0,0.0,Retained null; observed-only summaries
+Test,CoapplicantIncome,367,0,0.0,Retained null; observed-only summaries
+Test,LoanAmount,367,5,1.36,Retained null; observed-only summaries
+Test,Loan_Amount_Term,367,6,1.63,Retained null; observed-only summaries
+Test,Credit_History,367,29,7.9,Retained null; observed-only summaries

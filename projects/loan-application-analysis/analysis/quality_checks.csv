@@ -1,0 +1,3 @@
+Dataset,Rows,Unique_Loan_IDs,Exact_Duplicates,Missing_Feature_Cells,Rows_With_Missing_Fields,Rows_Flagged_IQR
+Train,614,614,0,149,134,77
+Test,367,367,0,84,78,29

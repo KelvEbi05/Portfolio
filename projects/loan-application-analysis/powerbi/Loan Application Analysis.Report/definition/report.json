@@ -1,0 +1,160 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.3.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY26SU07",
+      "reportVersionAtImport": {
+        "visual": "2.11.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "Loan Lens.json",
+      "reportVersionAtImport": {
+        "visual": "2.11.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          },
+          "visible": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY26SU07",
+          "path": "BaseThemes/CY26SU07.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "Loan Lens.json",
+          "path": "Loan Lens.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "loan-icon-applicants.svg",
+          "path": "loan-icon-applicants.svg",
+          "type": "Image"
+        },
+        {
+          "name": "loan-icon-chart.svg",
+          "path": "loan-icon-chart.svg",
+          "type": "Image"
+        },
+        {
+          "name": "loan-icon-check.svg",
+          "path": "loan-icon-check.svg",
+          "type": "Image"
+        },
+        {
+          "name": "loan-icon-credit.svg",
+          "path": "loan-icon-credit.svg",
+          "type": "Image"
+        },
+        {
+          "name": "loan-icon-income.svg",
+          "path": "loan-icon-income.svg",
+          "type": "Image"
+        },
+        {
+          "name": "loan-icon-missing.svg",
+          "path": "loan-icon-missing.svg",
+          "type": "Image"
+        },
+        {
+          "name": "loan-icon-overview.svg",
+          "path": "loan-icon-overview.svg",
+          "type": "Image"
+        },
+        {
+          "name": "loan-icon-portfolio.svg",
+          "path": "loan-icon-portfolio.svg",
+          "type": "Image"
+        },
+        {
+          "name": "loan-icon-quality.svg",
+          "path": "loan-icon-quality.svg",
+          "type": "Image"
+        },
+        {
+          "name": "loan-page-1.svg",
+          "path": "loan-page-1.svg",
+          "type": "Image"
+        },
+        {
+          "name": "loan-page-2.svg",
+          "path": "loan-page-2.svg",
+          "type": "Image"
+        },
+        {
+          "name": "loan-page-3.svg",
+          "path": "loan-page-3.svg",
+          "type": "Image"
+        },
+        {
+          "name": "loan-page-4.svg",
+          "path": "loan-page-4.svg",
+          "type": "Image"
+        },
+        {
+          "name": "loan-page-5.svg",
+          "path": "loan-page-5.svg",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true
+  }
+}

@@ -1,0 +1,52 @@
+[
+  {
+    "dataset": "Train",
+    "field": "ApplicantIncome",
+    "observed_values_preserved": true
+  },
+  {
+    "dataset": "Train",
+    "field": "CoapplicantIncome",
+    "observed_values_preserved": true
+  },
+  {
+    "dataset": "Train",
+    "field": "LoanAmount",
+    "observed_values_preserved": true
+  },
+  {
+    "dataset": "Train",
+    "field": "Loan_Amount_Term",
+    "observed_values_preserved": true
+  },
+  {
+    "dataset": "Train",
+    "field": "Credit_History",
+    "observed_values_preserved": true
+  },
+  {
+    "dataset": "Test",
+    "field": "ApplicantIncome",
+    "observed_values_preserved": true
+  },
+  {
+    "dataset": "Test",
+    "field": "CoapplicantIncome",
+    "observed_values_preserved": true
+  },
+  {
+    "dataset": "Test",
+    "field": "LoanAmount",
+    "observed_values_preserved": true
+  },
+  {
+    "dataset": "Test",
+    "field": "Loan_Amount_Term",
+    "observed_values_preserved": true
+  },
+  {
+    "dataset": "Test",
+    "field": "Credit_History",
+    "observed_values_preserved": true
+  }
+]

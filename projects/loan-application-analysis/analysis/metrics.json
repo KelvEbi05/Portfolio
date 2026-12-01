@@ -1,0 +1,48 @@
+{
+  "train_rows": 614,
+  "test_rows": 367,
+  "approved": 422,
+  "not_approved": 192,
+  "approval_rate": 0.6872964169381107,
+  "train_median_total_income": 5416.5,
+  "train_median_loan": 128.0,
+  "train_observed_loan_amounts": 592,
+  "source_sha256": {
+    "train_u6lujuX_CVtuZ9i.csv": "8c2cc67a13279ec746b15f76f14e8503154274ef7f221d2437033b4407c80ca8",
+    "test_Y3wMUE5_7gLdaTN.csv": "4ba7bffc5494bc02d426ace6d1ea39cff7f2ef82674632ae2f53c4c07866642c"
+  },
+  "outlier_bounds_training": {
+    "ApplicantIncome": [
+      -1498.75,
+      10171.25
+    ],
+    "CoapplicantIncome": [
+      -3445.875,
+      5743.125
+    ],
+    "LoanAmount": [
+      -2.0,
+      270.0
+    ]
+  },
+  "quality_checks": [
+    {
+      "Dataset": "Train",
+      "Rows": 614,
+      "Unique_Loan_IDs": 614,
+      "Exact_Duplicates": 0,
+      "Missing_Feature_Cells": 149,
+      "Rows_With_Missing_Fields": 134,
+      "Rows_Flagged_IQR": 77
+    },
+    {
+      "Dataset": "Test",
+      "Rows": 367,
+      "Unique_Loan_IDs": 367,
+      "Exact_Duplicates": 0,
+      "Missing_Feature_Cells": 84,
+      "Rows_With_Missing_Fields": 78,
+      "Rows_Flagged_IQR": 29
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+table DataQualityField
+	lineageTag: 8e7e10c5-e43c-4918-a338-95994dc44554
+
+	column Field
+		dataType: string
+		lineageTag: e6313b80-61f8-4240-b376-213fc1bb5618
+		summarizeBy: none
+		sourceColumn: Field
+
+	partition DataQualityField = m
+		mode: import
+		source = #table(type table [Field = text], {{"Gender"}, {"Married"}, {"Dependents"}, {"Education"}, {"Self_Employed"}, {"ApplicantIncome"}, {"CoapplicantIncome"}, {"LoanAmount"}, {"Loan_Amount_Term"}, {"Credit_History"}, {"Property_Area"}})
+
+	annotation PBI_ResultType = Table
